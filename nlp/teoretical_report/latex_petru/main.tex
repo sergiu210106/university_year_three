@@ -1,0 +1,455 @@
+
+\documentclass[conference,11pt]{IEEEtran}
+
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{array}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{enumitem}
+\usepackage{comment}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+\hyphenation{op-tical net-works semi-conduc-tor}
+
+\newtheorem{Theorem}{Theorem}
+\newtheorem{Definition}[Theorem]{Definition}
+
+\renewcommand{\arraystretch}{1.0}
+\setlist{itemsep=2pt, topsep=3pt}
+
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\floatsep}{8pt}
+\setlength{\textfloatsep}{8pt}
+\setlength{\intextsep}{8pt}
+
+\begin{document}
+
+\title{Hidden Markov Models: Historical Background and Applications in Natural Language Processing}
+
+\author{
+\IEEEauthorblockN{Petru S\u{a}veanu, Tuduce Sergiu}
+\IEEEauthorblockA{
+\textit{Faculty of Mathematics and Computer Science} \\
+\textit{Babe\c{s}-Bolyai University}\\
+Cluj-Napoca, Romania
+}
+}
+
+\maketitle
+
+\begin{abstract}
+This report presents the historical background of hidden Markov models (HMMs), their main mathematical concepts and algorithms, and their applications in natural language processing. Particular attention is given to part-of-speech tagging and other language processing tasks.
+\end{abstract}
+
+\begin{IEEEkeywords}
+hidden Markov models, history, Baum--Welch, Viterbi, part-of-speech tagging, natural language processing
+\end{IEEEkeywords}
+
+\section{History}
+
+\subsection{Brief History}
+
+The mathematical foundations of Hidden Markov Models were developed by Leonard E. Baum and his collaborators during the late 1960s and early 1970s \cite{baum1966,baum1970}. Although initially introduced in mathematical research, HMMs later became particularly important in speech recognition.
+
+During the 1970s, Fred Jelinek and his colleagues at IBM, as well as James Baker at Carnegie Mellon University, contributed to the first applications of HMMs in speech processing \cite{baker1975,jelinek1975,jelinek1976}. Their work helped establish HMMs as a practical approach to speech recognition. However, their widespread adoption took place mainly during the 1980s, when further research and tutorial publications made the models more accessible. Among these contributions, Lawrence Rabiner's 1989 tutorial became one of the most influential references on the subject \cite{rabiner1989}.
+
+As their use in speech recognition developed, HMMs were also adopted in other fields, particularly natural language processing, where they became useful for tasks involving sequences of words and their associated linguistic information.
+
+\subsection{Application in POS Tagging}
+
+Part-of-speech (POS) tagging is the process of assigning grammatical categories to words in a sentence, such as nouns, verbs, adjectives and adverbs. Since many words can have multiple grammatical roles depending on their context, identifying the correct category is not always straightforward \cite{kupiec1992}.
+
+HMMs provide a statistical approach to this problem. In this application, words represent the observed sequence, while their grammatical categories are treated as hidden states. The model uses information about the words and the relationships between consecutive tags to determine the most likely grammatical sequence.
+
+One of the early major applications of HMMs in tagging was the CLAWS system during the 1970s \cite{garside1987,elworthy1994}. Later, Church developed a stochastic tagging approach using the Brown Corpus, contributing to the growing interest in statistical POS tagging \cite{church1988}. Further research followed, including the work of DeRose and Kupiec \cite{derose1988,kupiec1992}. These approaches demonstrated how statistical models could be used to automate grammatical analysis of large text collections.
+
+\subsection{Other Applications in NLP}
+
+Besides POS tagging, HMMs have also been applied to other natural language processing tasks. An important example is Named Entity Recognition (NER), which involves identifying and classifying entities such as people, organizations and locations in a text.
+
+Bikel et al. introduced Nymble, a name-finding system based on a variant of HMMs, designed to recognize named entities in English and Spanish texts \cite{bikel1997}. The model uses different hidden states to represent entity categories and non-entity text, allowing it to identify relevant names based on their surrounding context.
+
+HMMs have also contributed to statistical language modeling, where they have been used in combination with lexical and syntactic information to support speech recognition systems \cite{rabiner1989,jelinek1980}. These applications illustrate the versatility of HMMs in processing sequential linguistic data.
+
+\section{Mathematical Foundations}
+
+
+\subsection{From Discrete Markov Chains to Hidden Markov Models}
+
+A discrete Markov chain is a stochastic model that describes a system
+evolving through a finite set of states over time. At each time step,
+the system occupies one state and may transition to another according
+to a set of probabilities.
+
+The defining property of a Markov chain is the Markov property:
+the probability of the next state depends only on the current state,
+rather than on the entire sequence of previous states. Formally,
+
+\[
+P(q_t = S_j \mid q_{t-1} = S_i, q_{t-2}, \ldots, q_1)
+=
+P(q_t = S_j \mid q_{t-1} = S_i).
+\]
+
+In a regular Markov chain, the states are directly observable.
+However, in many real-world problems, the underlying states cannot
+be observed directly. Instead, we can only observe outputs generated
+by those states.
+
+A Hidden Markov Model (HMM) extends the Markov chain framework by
+introducing this distinction between hidden states and observable
+outputs. The system still evolves according to a Markov process,
+but each state generates an observation according to a probability
+distribution.
+
+This distinction is particularly useful in natural language processing.
+For example, in part-of-speech tagging, grammatical categories
+represent the hidden states, while the words in a sentence represent
+the observations.
+
+\subsection{States and Observation Sequences}
+
+An HMM consists of a sequence of hidden states and a corresponding
+sequence of observations. We denote the hidden state at time $t$ by
+$q_t$, and the observation at the same time by $O_t$.
+
+The hidden state sequence is written as
+
+\[
+Q = (q_1, q_2, \ldots, q_T),
+\]
+
+while the observation sequence is represented by
+
+\[
+O = (O_1, O_2, \ldots, O_T).
+\]
+
+Here, $T$ represents the length of the sequence. Each hidden state
+belongs to a finite set
+
+\[
+S = \{S_1, S_2, \ldots, S_N\},
+\]
+
+where $N$ is the number of possible states. Similarly, for a discrete
+HMM, each observation belongs to a finite set of possible symbols
+
+\[
+V = \{v_1, v_2, \ldots, v_M\},
+\]
+
+where $M$ is the number of distinct observation symbols.
+
+The main difference between the two sequences is that the observation
+sequence is directly available, whereas the corresponding state
+sequence is hidden and must be inferred from the model.
+
+For POS tagging, the observations are the words of a sentence, while
+the hidden states correspond to grammatical categories such as nouns,
+verbs, adjectives and adverbs.
+
+\subsection{The Main Components of an HMM}
+
+A discrete Hidden Markov Model is characterized by three main
+probability distributions, commonly represented by the notation
+
+\[
+\lambda = (A, B, \pi).
+\]
+
+The first component is the state transition probability matrix
+$A = \{a_{ij}\}$, which describes the probability of moving from
+state $S_i$ to state $S_j$:
+
+\[
+a_{ij} = P(q_{t+1} = S_j \mid q_t = S_i).
+\]
+
+Since these probabilities describe all possible transitions from
+a given state, each row of the transition matrix must sum to one:
+
+\[
+\sum_{j=1}^{N} a_{ij} = 1.
+\]
+
+The second component is the observation probability distribution
+$B = \{b_j(k)\}$, which describes the probability of observing
+symbol $v_k$ when the system is in state $S_j$:
+
+\[
+b_j(k) = P(O_t = v_k \mid q_t = S_j).
+\]
+
+For discrete observations, these probabilities also satisfy
+
+\[
+\sum_{k=1}^{M} b_j(k) = 1.
+\]
+
+The third component is the initial state probability distribution
+$\pi = \{\pi_i\}$, which specifies the probability that the model
+starts in each possible state:
+
+\[
+\pi_i = P(q_1 = S_i),
+\qquad
+\sum_{i=1}^{N} \pi_i = 1.
+\]
+
+Together, these three components define the probabilistic structure
+of the model. The transition matrix describes how the hidden states
+evolve, the observation probabilities describe how outputs are
+generated, and the initial distribution specifies the starting state.
+
+\subsection{Important Properties and Notation}
+
+Two important assumptions characterize the standard discrete HMM.
+
+First, the hidden state sequence satisfies the first-order Markov
+property: the next state depends only on the current state.
+
+Second, each observation depends only on the hidden state at the
+corresponding time step. In other words, once the current hidden
+state is known, the observation is conditionally independent of
+the other observations and states.
+
+These assumptions can be expressed as
+
+\[
+P(q_t \mid q_{t-1}, \ldots, q_1)
+=
+P(q_t \mid q_{t-1})
+\]
+
+and
+
+\[
+P(O_t \mid q_1, \ldots, q_T, O_1, \ldots, O_{t-1})
+=
+P(O_t \mid q_t).
+\]
+
+Consequently, an HMM provides a probabilistic framework for describing
+sequential data in which the underlying process is not directly
+observable. Its parameters determine the possible state transitions
+and the observations associated with each state.
+
+
+\section{A Visual Example of the Viterbi Algorithm}
+
+To illustrate how the Viterbi algorithm works, consider the sentence:
+
+\begin{center}
+    \textit{``The young scientist carefully examined the unusual results of her latest experiment.''}
+\end{center}
+
+The observations are the words, while the hidden states are their grammatical categories (POS tags):
+
+\[
+\begin{aligned}
+O &= (The, young, scientist, carefully, examined,\\
+   &\quad the, unusual, results, of, her, latest, experiment)
+\end{aligned}
+\]
+
+We consider the following tags:
+\[
+S=\{DET,ADJ,NOUN,ADV,VERB,ADP,PRON\}.
+\]
+
+The model uses initial, transition and emission probabilities. For simplicity, the following values are illustrative rather than estimated from a real corpus.
+
+\subsection{1. Probability Initialization}
+
+Some relevant transition and emission probabilities are shown below.
+
+\begin{center}
+\small
+\begin{tabular}{c|c|c}
+\textbf{Previous tag} & \textbf{Current tag} & \textbf{Transition}\\
+\hline
+DET & ADJ & 0.35\\
+DET & NOUN & 0.55\\
+ADJ & NOUN & 0.75\\
+NOUN & ADV & 0.10\\
+NOUN & VERB & 0.45\\
+ADV & VERB & 0.70\\
+VERB & DET & 0.25\\
+ADP & PRON & 0.30
+\end{tabular}
+\qquad
+\begin{tabular}{c|c|c}
+\textbf{Word} & \textbf{Tag} & \textbf{Emission}\\
+\hline
+The & DET & 0.80\\
+young & ADJ & 0.60\\
+scientist & NOUN & 0.85\\
+carefully & ADV & 0.90\\
+examined & VERB & 0.75\\
+unusual & ADJ & 0.70\\
+results & NOUN & 0.80\\
+experiment & NOUN & 0.85
+\end{tabular}
+\end{center}
+
+\subsection{2. Applying the Recurrence Relation}
+
+The Viterbi algorithm calculates the highest probability of a path ending in each possible state:
+
+\[
+V_t(s)=b_s(O_t)\max_{s'\in S}
+\left[V_{t-1}(s')a_{s's}\right].
+\]
+
+For the first observation, the initialization is:
+
+\[
+V_1(s)=\pi(s)b_s(O_1).
+\]
+
+Since the first word is \textit{The}, its probability for the tag DET is:
+
+\[
+V_1(DET)=0.40\cdot0.80=0.32.
+\]
+
+For the second word, \textit{young}, we calculate:
+
+\[
+\begin{aligned}
+V_2(ADJ)
+&=0.60\cdot V_1(DET)\cdot a_{DET,ADJ}\\
+&=0.60\cdot0.32\cdot0.35\\
+&=0.0672.
+\end{aligned}
+\]
+
+For the third word, \textit{scientist}, the transition ADJ $\rightarrow$ NOUN gives:
+
+\[
+\begin{aligned}
+V_3(NOUN)
+&=0.85\cdot V_2(ADJ)\cdot a_{ADJ,NOUN}\\
+&=0.85\cdot0.0672\cdot0.75\\
+&=0.04284.
+\end{aligned}
+\]
+
+The same computation is repeated for all words and possible tags. At each step, the algorithm stores the best predecessor using a backpointer.
+
+\subsection{3. Final Sequence and Interpretation}
+
+After processing the entire sentence, the algorithm selects the state with the highest final probability and follows the backpointers backwards to reconstruct the optimal sequence.
+
+The resulting grammatical interpretation is:
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{l|c@{\hspace{0.8cm}}l|c}
+\textbf{Word} & \textbf{Tag} & \textbf{Word} & \textbf{Tag}\\
+\hline
+The & DET & examined & VERB\\
+young & ADJ & the & DET\\
+scientist & NOUN & unusual & ADJ\\
+carefully & ADV & results & NOUN\\
+& & of & ADP\\
+& & her & PRON\\
+& & latest & ADJ\\
+& & experiment & NOUN
+\end{tabular}
+\end{center}
+
+This example demonstrates how local transition and emission probabilities are combined to identify the most likely sequence of hidden states. Rather than enumerating every possible tagging, the Viterbi algorithm efficiently retains only the best path ending in each state.
+
+For $T$ observations and $N$ possible hidden states, its time complexity is:
+
+\[
+\boxed{O(TN^2)}
+\]
+
+making it an efficient approach for sequence decoding in Hidden Markov Models.
+
+```latex
+\chapter{Possible Improvements to the POS Tagging Model}
+
+\section{Trigram Models}
+
+In a basic Hidden Markov Model for POS tagging, the probability of a tag depends on the tag assigned to the previous word. This is known as a bigram model and is represented by $P(t_i \mid t_{i-1})$. Although this approach captures some contextual information, it only considers one preceding tag, which may not always be sufficient to distinguish between grammatical patterns.
+
+A natural improvement is to consider the two preceding tags instead. This leads to a trigram model, in which the probability of the current tag is estimated using the two tags immediately preceding it:
+\[
+P(t_i \mid t_{i-1},t_{i-2})
+\]
+
+For example, when determining the POS tag of a word, a bigram model considers only the tag of the immediately preceding word, whereas a trigram model also takes into account the tag before it. This additional context may help distinguish between grammatical situations that would otherwise appear similar, as the same tag may occur in different grammatical structures depending on the preceding context.
+
+The Viterbi algorithm can still be used to find the most probable sequence of tags. However, its dynamic programming states must now account for the two preceding tags rather than only one. Consequently, the recurrence considers the probability of transitioning from a pair of previous tags to the current tag:
+\[
+\begin{aligned}
+V_i(t_{i-1},t_i)=
+\max_{t_{i-2}}\big[
+&V_{i-1}(t_{i-2},t_{i-1})\\
+&\cdot P(t_i \mid t_{i-2},t_{i-1})\\
+&\cdot P(w_i \mid t_i)
+\big]
+\end{aligned}
+\]
+
+While this provides richer contextual information, it also increases the number of probabilities that must be estimated. Therefore, a trigram model may require a larger training corpus to produce reliable estimates, making it more susceptible to sparse data when compared to a bigram model.
+
+\section{Handling Unknown Words Through Suffix Analysis}
+
+A major limitation of statistical POS taggers is their ability to handle words that have not appeared in the training corpus. Since emission probabilities are estimated from observed word-tag frequencies, an unseen word may result in a zero probability for a particular tag. This can negatively affect the tagging process, as the model cannot directly rely on previously observed occurrences of that word.
+
+In \textit{TnT -- A Statistical Part-of-Speech Tagger}, Thorsten Brants proposes an approach based on suffixes to improve the treatment of unknown words. Instead of relying exclusively on the word itself, the model uses information about its ending to estimate the likelihood of different POS tags. The underlying idea is that words sharing certain morphological characteristics may exhibit similar grammatical behaviour.
+
+For example, the suffix \textit{-able} is frequently associated with adjectives, as in \textit{comfortable}, \textit{remarkable} or \textit{readable}. If an unfamiliar word has the same suffix, the model can use the statistical behaviour of other words with similar endings to estimate its possible tags. Suffixes do not guarantee a particular grammatical category, but they provide useful statistical evidence when the word itself is unavailable in the training data.
+
+The approach considers suffixes of different lengths, progressively generalizing when longer suffixes are insufficiently represented in the training corpus. For instance, if a particular word ending occurs very rarely, a shorter suffix may provide a more reliable estimate because it is shared by a larger number of words. These estimates are combined through interpolation, allowing the model to rely on more general suffix information when specific patterns are rare.
+
+This method is particularly useful for morphologically rich languages, in which word endings may provide substantial grammatical information. It also offers a practical way to improve the model's ability to generalize beyond the vocabulary encountered during training.
+
+\section{Smoothing and Smaller Training Corpora}
+
+When the training corpus is limited, certain tag combinations may occur very rarely or not at all. Consequently, probability estimates based exclusively on observed frequencies may be unreliable. This is known as the sparse-data problem. It is particularly relevant when using trigram models, since the number of possible tag combinations increases with the amount of contextual information considered.
+
+Brants addresses this problem in TnT through linear interpolation, combining unigram, bigram and trigram probabilities:
+\[
+\begin{aligned}
+P(t_i \mid t_{i-2},t_{i-1})={}&
+\lambda_1P(t_i)\\
+&+\lambda_2P(t_i \mid t_{i-1})\\
+&+\lambda_3P(t_i \mid t_{i-2},t_{i-1})
+\end{aligned}
+\]
+where the weights are nonnegative and satisfy
+$\lambda_1+\lambda_2+\lambda_3=1$.
+
+The three components represent different levels of contextual information. The unigram probability reflects the general frequency of a tag, the bigram probability incorporates the immediately preceding tag, and the trigram probability uses the two preceding tags. By combining these estimates, the model does not depend exclusively on the most specific contextual information, which may be unreliable when observations are scarce.
+
+The interpolation weights can be estimated using deleted interpolation, a method discussed in the TnT paper. The underlying idea is to evaluate how well the different probability estimates predict observations that are temporarily removed from the training data. This allows the model to determine how much importance should be assigned to each level of context, instead of relying on manually chosen weights.
+
+Another useful strategy for smaller corpora is to simulate unknown words during training by temporarily treating rare words as unseen. Their grammatical tags can then be used to learn the relationship between suffixes and POS categories, helping the model generalize to unfamiliar words during testing. In addition to suffixes, characteristics such as capitalization, the presence of digits or hyphens can provide supplementary information about a word's possible grammatical category.
+
+These techniques illustrate how contextual information, smoothing and morphological characteristics can be combined to improve the robustness of a statistical POS tagger, particularly when the available training data is limited. Rather than relying on a single probability estimate or the exact words encountered during training, the model can use several sources of information to produce more reliable predictions.
+
+\noindent\textbf{Reference:} Thorsten Brants, \textit{TnT -- A Statistical Part-of-Speech Tagger}, Sixth Applied Natural Language Processing Conference, 2000.
+```
+
+
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}
