@@ -8,7 +8,7 @@
 #include <iostream>
 #include <string>
 
-using Clock = std::chrono::steady_clock;
+using Clock = std::chrono::high_resolution_clock;
 
 constexpr int PROJECT_COUNT = 10;
 
