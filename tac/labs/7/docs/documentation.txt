@@ -1,0 +1,30 @@
+The program implements a syntactic analyzer for the Mini-DSL language, using an LL(1) parser built with the algorithms from Seminar 8. The grammar is read from a text file, so the same code works for the seminar grammar (seminar_grammar.txt) and for the DSL grammar (minidsl_grammar.txt).
+The DSL grammar is the LL(1) form of lab1.txt: assignments start with SET, ingredient, ingredients and conditions are factorized (amount, words_rest, ingredients_rest, conditions_rest), and put_value is just ingredient.
+Production – stores the number, the left-hand side and the right-hand side of a grammar production.
+ContextFreeGrammar – reads the grammar from a file and stores the numbered productions, the start symbol, the nonterminals and the terminals.
+• load() / parse() – read the grammar from a file or from text.
+• productions_of() – returns the productions of a nonterminal.
+FirstFollow – computes FIRST and FOLLOW using the columns Fi and Li from the seminar.
+• first_of() – returns FIRST of a sequence of symbols (concatenation of length 1).
+• format() – prints the FIRST and FOLLOW columns.
+LL1Table – builds the LL(1) parse table (productions, pop, acc) and detects conflicts.
+• get() – returns the entry for a (line, column) pair.
+• is_ll1() – checks that no cell has two different productions.
+• format() – prints the table.
+Token – a terminal of the grammar and the lexeme it stands for.
+PIFReader – reads PIF.txt and extracts the lexemes, the Symbol Table positions and the codes.
+• read() – reads the PIF entries.
+• tokens() – converts the entries into tokens: fixed words stay as they are, the others become IDENTIFIER, NUMBER or STRING.
+Node – a node of the parse tree (symbol, lexeme, children, father, right sibling).
+ParseTree – numbers the nodes depth-first and builds the father/sibling table.
+• rows() – returns index, info, father and sibling for each node.
+• format() – prints the table.
+LL1Parser – runs the parser on configurations (alpha, beta, pi).
+• parse() – applies the push, pop and acc moves; returns the production string and the parse tree, or the syntax error.
+NotLL1Error – raised when the table has conflicts; lists the cells with conflicts.
+Derivation – builds the derivation string from the production string.
+• build() – applies the productions on the leftmost nonterminal.
+report.py / text_table.py – text output (format_result(), format_tables(), format_trace(), format_grid()).
+parse_sequence.py – Requirement 1: grammar and sequence, prints the productions.
+main.py – Requirement 2: runs the scanner, writes PIF.txt, parses it with the DSL grammar and prints the productions, the derivations and the father/sibling table.
+test_ll1.py – tests on the seminar grammar, errors, conflicts, DSL programs and the PIF.
