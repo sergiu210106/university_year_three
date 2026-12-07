@@ -1,0 +1,20 @@
+[identifier]
+start I
+letter = a..z A..Z
+I -> letter I | letter
+
+[number]
+start N
+nz = 1..9
+d = 0..9
+N -> nz M | nz
+M -> d M | d
+
+[string]
+start S
+letter = a..z A..Z
+digit = 0..9
+sp = space
+S -> " A
+A -> letter B | digit B
+B -> letter B | digit B | sp A | "

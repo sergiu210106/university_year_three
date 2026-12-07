@@ -1,0 +1,40 @@
+DEF Goulash
+BEGIN
+PUT BEEF CHUNKS 500 IN POT ON MEDIUM FOR 120 MINUTES
+PUT TOMATO CHUNKS 500 IN POT ON MEDIUM FOR 120 MINUTES
+PUT BAY LEAF IN POT ON MEDIUM FOR 120 MINUTES
+PUT PAPRIKA 500 IN POT ON MEDIUM FOR 120 MINUTES
+PUT SALT 500 IN POT ON MEDIUM FOR 120 MINUTES
+PUT POTATO CHUNKS IN POT ON MEDIUM FOR 30 MINUTES
+OUTPUT "Goulash is done"
+END
+
+-def/output/cook_st use case
+
+INPUT FLOUR 500,BUTTER 300,EGGS 100,SUGAR 400,CHOCOLATE 500
+IF CHOCOLATE > 200 THEN OUTPUT "Brownie" ELSE OUTPUT "Cake"
+
+-if/input use case
+
+Ingredients = salami 100,cheese 50,tomato 50,olive oil 50
+FOR object IN Ingredients 
+PUT object IN PAN ON HIGH FOR 10 MINUTES
+OUTPUT "Dinner is ready"
+END
+
+for loop/ass_st use case
+
+
+This DSL is created for explaining and taking decisions about what to cook and how to do it based on
+some available ingredients. COOK_ST is created to explain some basic comands containing conditions about
+the cooking instrument, the adecvate temperature and the time.The structure for an ingredient is designed 
+to explain a food type followed by a number which represents an amount in grams, it can be the input or 
+the quantity which is necessary for a recipe while the absence of the number can be used to determine a piece of,â
+for example potato. INPUT comand is usefull because it provides what is disponibl and OUTPUT usually gives a message.
+DEF statement can be used primarly on explaining a recipe, it can be seen as a function that creates a recipe.
+We can use assignments to create variables and comparators operator to decide if an amount of food is enough
+for a certain recipe. For loop is designed to reduce the number of code lines needed when multiple 
+ingredients are used in the same way. Things like heat level or cookware are used to describe important 
+steps from a recipe. This minimal syntax is easy to implement but enough to achieve the purpose of the 
+language. The available data types are enough to create lists, messages for users, strings and numbers.
+A comparison between a food type and a number reffers to the quantity of that object.

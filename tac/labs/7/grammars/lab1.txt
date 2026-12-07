@@ -1,0 +1,31 @@
+program ::= statement_list
+statement_list ::= statement statement_list | epsilon
+statement ::= input_st | output_st | for_loop_st | if_st | def_st | cook_st | ass_st
+digit ::= "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9"  
+digits ::= digit digits | digit
+non_zero_digit ::= "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9"  
+letter ::= "a" | … | "z" | "A" | … | "Z"
+number ::= non_zero_digit | non_zero_digit digits
+word ::= letter word | letter
+words ::= word " " words | word
+if_st ::= "IF" conditions "THEN" statement_list else_pt "END"
+else_pt ::= "ELSE" statement_list | epsilon
+identifier ::= word
+def_st ::= "DEF" identifier "BEGIN" statement_list "END"
+input_st ::= "INPUT" ingredients
+output_st ::= "OUTPUT" value | "OUTPUT" string
+conditions ::= condition logical conditions | condition
+logical ::= "AND" | "OR"
+string ::= """ words """
+condition ::= value spaces comparator spaces value
+spaces ::= " " spaces | epsilon
+value ::= identifier | number
+comparator ::= "==" | "!=" | ">" | "<" | ">=" | "<=" 
+ingredient ::= words " " number | words
+ingredients ::= ingredient "," ingredients | ingredient
+for_loop_st ::= "FOR" identifier "IN" identifier statement_list "END"
+cook_st ::= "PUT" put_value "IN" cookware "ON" heat_level "FOR" number "MINUTES"
+cookware ::= "PAN" | "POT" | "OVEN" | "TRAY"
+heat_level ::= "LOW" | "MEDIUM" | "HIGH"
+ass_st ::= identifier "=" ingredients | identifier "=" number
+put_value ::= ingredient | identifier
