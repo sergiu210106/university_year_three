@@ -1,0 +1,302 @@
+SYMBOL TABLE
+HASH | VALORI
+0 |
+1 | 1000, condiment
+2 | SUGAR
+3 | ONION, WATER
+4 | 1300, Marmalade
+5 | minutes
+6 | 1500
+7 | ORAGANO, for
+8 | PAPRIKA
+9 |
+10 |
+11 |
+12 | PEPPER
+13 |
+14 |
+15 |
+16 |
+17 |
+18 | 200
+19 | 120
+20 | TOMATO
+21 | CURRY, 500
+22 |
+23 | 700
+24 | Jam
+25 |
+26 |
+27 | COCONUT, "Do Marmalade"
+28 |
+29 | it
+30 |
+31 |
+32 |
+33 | 10
+34 |
+35 | 30
+36 |
+37 | 50, Let
+38 | 60
+39 |
+40 |
+41 | 45, "You can enjoy a traditional curry"
+42 | 55
+43 | TURMERIC, HOT
+44 |
+45 | MILK
+46 |
+47 | TIME, "Do Jam"
+48 |
+49 |
+50 | 2
+51 |
+52 | SALT, CONDIMENTS, SPICE
+53 | CHICKEN, CHILLI, 5
+54 |
+55 | object
+56 | PAPER
+57 |
+58 |
+59 |
+60 | ORANGE
+61 | PASTE
+62 | rest
+63 | INGREGIENTS
+
+
+
+
+PIF
+CUVANT | POZITIE ST | COD
+INPUT | - | 1
+CHICKEN | 53 | 2
+1000 | 1 | 3
+, | - | 4
+ONION | 3 | 5
+, | - | 4
+TOMATO | 20 | 6
+PASTE | 61 | 7
+, | - | 4
+COCONUT | 27 | 8
+200 | 18 | 9
+, | - | 4
+CURRY | 21 | 10
+2 | 50 | 11
+, | - | 4
+TURMERIC | 43 | 12
+2 | 50 | 11
+, | - | 4
+SALT | 52 | 13
+2 | 50 | 11
+, | - | 4
+PEPPER | 12 | 14
+2 | 50 | 11
+, | - | 4
+ORAGANO | 7 | 15
+2 | 50 | 11
+, | - | 4
+PAPRIKA | 8 | 16
+2 | 50 | 11
+, | - | 4
+CHILLI | 53 | 17
+2 | 50 | 11
+, | - | 4
+DEF | - | 18
+CURRY | 21 | 10
+BEGIN | - | 19
+PUT | - | 20
+ONION | 3 | 5
+IN | - | 21
+PAN | - | 22
+ON | - | 23
+MEDIUM | - | 24
+FOR | - | 25
+60 | 38 | 26
+MINUTES | - | 27
+CONDIMENTS | 52 | 28
+= | - | 29
+CURRY | 21 | 10
+2 | 50 | 11
+, | - | 4
+SALT | 52 | 13
+2 | 50 | 11
+, | - | 4
+PAPER | 56 | 30
+2 | 50 | 11
+, | - | 4
+ORAGANO | 7 | 15
+2 | 50 | 11
+, | - | 4
+PAPRIKA | 8 | 16
+2 | 50 | 11
+FOR | - | 25
+condiment | 1 | 31
+IN | - | 21
+CONDIMENTS | 52 | 28
+PUT | - | 20
+condiment | 1 | 31
+IN | - | 21
+PAN | - | 22
+ON | - | 23
+MEDIUM | - | 24
+FOR | - | 25
+55 | 42 | 32
+MINUTES | - | 27
+END | - | 33
+PUT | - | 20
+CHICKEN | 53 | 2
+500 | 21 | 34
+IN | - | 21
+PAN | - | 22
+ON | - | 23
+MEDIUM | - | 24
+FOR | - | 25
+50 | 37 | 35
+MINUTES | - | 27
+PUT | - | 20
+TOMATO | 20 | 6
+PASTE | 61 | 7
+IN | - | 21
+PAN | - | 22
+ON | - | 23
+MEDIUM | - | 24
+FOR | - | 25
+45 | 41 | 36
+MINUTES | - | 27
+PUT | - | 20
+COCONUT | 27 | 8
+MILK | 45 | 37
+IN | - | 21
+PAN | - | 22
+ON | - | 23
+MEDIUM | - | 24
+FOR | - | 25
+30 | 35 | 38
+MINUTES | - | 27
+PUT | - | 20
+TURMERIC | 43 | 12
+2 | 50 | 11
+IN | - | 21
+PAN | - | 22
+ON | - | 23
+MEDIUM | - | 24
+FOR | - | 25
+30 | 35 | 38
+MINUTES | - | 27
+IF | - | 39
+CHILLI | 53 | 17
+> | - | 40
+5 | 53 | 41
+THEN | - | 42
+SPICE | 52 | 43
+= | - | 29
+CHILLI | 53 | 17
+5 | 53 | 41
+ELSE | - | 44
+SPICE | 52 | 43
+= | - | 29
+HOT | 43 | 45
+PEPPER | 12 | 14
+END | - | 33
+PUT | - | 20
+SPICE | 52 | 43
+IN | - | 21
+PAN | - | 22
+ON | - | 23
+MEDIUM | - | 24
+FOR | - | 25
+MINUTES | - | 27
+END | - | 33
+TIME | 47 | 46
+= | - | 29
+10 | 33 | 47
+IF | - | 39
+TIME | 47 | 46
+>= | - | 48
+10 | 33 | 47
+THEN | - | 42
+OUTPUT | - | 49
+Let | 37 | 50
+it | 29 | 51
+rest | 62 | 52
+for | 7 | 53
+10 | 33 | 47
+minutes | 5 | 54
+ELSE | - | 44
+OUTPUT | - | 49
+"You can enjoy a traditional curry" | 41 | 55
+END | - | 33
+INPUT | - | 1
+ORANGE | 60 | 56
+1500 | 6 | 57
+, | - | 4
+WATER | 3 | 58
+1300 | 4 | 59
+, | - | 4
+SUGAR | 2 | 60
+1000 | 1 | 3
+DEF | - | 18
+Marmalade | 4 | 61
+BEGIN | - | 19
+INGREGIENTS | 63 | 62
+= | - | 29
+ORANGE | 60 | 56
+1500 | 6 | 57
+, | - | 4
+WATER | 3 | 58
+1300 | 4 | 59
+, | - | 4
+SUGAR | 2 | 60
+1000 | 1 | 3
+FOR | - | 25
+object | 55 | 63
+IN | - | 21
+INGREGIENTS | 63 | 62
+PUT | - | 20
+object | 55 | 63
+IN | - | 21
+POT | - | 64
+ON | - | 23
+LOW | - | 65
+FOR | - | 25
+120 | 19 | 66
+MINUTES | - | 27
+END | - | 33
+DEF | - | 18
+Jam | 24 | 67
+BEGIN | - | 19
+INGREGIENTS | 63 | 62
+= | - | 29
+ORANGE | 60 | 56
+1500 | 6 | 57
+WATER | 3 | 58
+1300 | 4 | 59
+SUGAR | 2 | 60
+700 | 23 | 68
+FOR | - | 25
+object | 55 | 63
+IN | - | 21
+INGREGIENTS | 63 | 62
+PUT | - | 20
+object | 55 | 63
+IN | - | 21
+POT | - | 64
+ON | - | 23
+LOW | - | 65
+FOR | - | 25
+120 | 19 | 66
+MINUTES | - | 27
+END | - | 33
+IF | - | 39
+SUGAR | 2 | 60
+>= | - | 48
+1500 | 6 | 57
+THEN | - | 42
+OUTPUT | - | 49
+"Do Marmalade" | 27 | 69
+ELSE | - | 44
+OUTPUT | - | 49
+"Do Jam" | 47 | 70
+END | - | 33
