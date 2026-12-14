@@ -1,0 +1,15 @@
+sid,year,contribution,title
+S0077,2025,attack,Cybersecurity AI: Hacking the AI Hackers via Prompt Injection
+S0273,2026,attack,Clouding the Mirror: Stealthy Prompt Injection Attacks Targeting LLM-based Phishing Detection
+S0283,2026,attack,Context Contamination in LLM Analysis of Network Security Logs: Poison with Passive Prompt Injection and Mitigation Evaluation
+S0299,2026,defense,Defending Retrieval-Augmented Intrusion Detection Against Knowledge Poisoning and Prompt Injection
+S0335,2026,attack,Evidence-borne prompt injection in LLM-assisted textual evidence triage
+S0336,2026,empirical,Evidence-Linked Measurement of Indirect Prompt Injection in Web Security Agents: Paired Trials and Application-Specific Evidence Audits
+S0352,2026,defense,Hacking Back the AI Hacker: Prompt Injection as a Defense Against LLM-driven Cyberattacks
+S0370,2026,defense,Investigating Detection and Obfuscation of Prompt Injection Attacks Against Software Reverse Engineering AI Agents
+S0388,2026,benchmark,LogJack: Indirect Prompt Injection Through Cloud Logs Against LLM Debugging Agents
+S0409,2026,benchmark,NetInjectBench: Benchmarking Indirect Prompt Injection in Tool-Using Large Language Model Agents for Network Operations
+S0433,2026,benchmark,PkgScanArena: Benchmarking LLM-Based Package Scanners against Indirect Prompt Injection
+S0436,2026,attack,Poisoning the Watchtower: Prompt Injection Attacks Against LLM-Augmented Security Operations Through Adversarial Log Content
+S0471,2026,attack,Prompt Injection Through Forensic Evidence: A Taxonomy and Proof of Concept of Anti-Forensic Attacks on LLM-Assisted Digital Investigations
+S0482,2026,defense,RAPID: A Resource-Aware Prompt Injection Defense for LLM-Enabled Threat Detection

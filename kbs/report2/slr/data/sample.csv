@@ -1,0 +1,16 @@
+stratum,rank,sid,title,year,venue,peer_reviewed,cited_by_count,cites_per_year,setting,selected
+attack,,S0459,Prompt Injection Attack to Tool Selection in LLM Agents,2026,Network and Distributed System Security Symposium,yes,263,277.63,agent,yes
+attack,,S0028,Optimization-based Prompt Injection Attack to LLM-as-a-Judge,2024,ACM SIGSAC Conference on Computer and Communications Security (CCS),yes,304,149.85,domain,yes
+attack,,S0046,Adaptive Attacks Break Defenses Against Indirect Prompt Injection Attacks on LLM Agents,2025,Findings of the Association for Computational Linguistics: NAACL,yes,256,131.51,agent,yes
+attack,,S0015,Automatic and Universal Prompt Injection Attacks against Large Language Models,2024,arXiv,no,305,110.19,general,yes
+attack,,S0419,Overcoming the Retrieval Barrier: Indirect Prompt Injection in the Wild for LLM Systems,2026,USENIX Security Symposium,yes,48,96.0,rag,yes
+benchmark+empirical,,S0010,AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents,2024,neural information processing systems,yes,1671,566.7,agent,yes
+benchmark+empirical,,S0024,InjecAgent: Benchmarking Indirect Prompt Injections in Tool-Integrated Large Language Model Agents,2024,Findings of the Association for Computational Linguistics: ACL (Findings of ACL),yes,1552,526.34,agent,yes
+benchmark+empirical,,S0066,Benchmarking and Defending against Indirect Prompt Injection Attacks on Large Language Models,2025,ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD),yes,697,498.2,general,yes
+benchmark+empirical,,S0023,Formalizing and Benchmarking Prompt Injection Attacks and Defenses,2024,USENIX Security Symposium,yes,897,384.99,general,yes
+benchmark+empirical,,S0162,WASP: Benchmarking Web Agent Security Against Prompt Injection Attacks,2025,neural information processing systems,yes,266,136.65,web,yes
+defense,,S0150,StruQ: Defending Against Prompt Injection with Structured Queries,2025,USENIX Security Symposium,yes,653,489.75,general,yes
+defense,,S0144,SecAlign: Defending Against Prompt Injection with Preference Optimization,2025,ACM SIGSAC Conference on Computer and Communications Security (CCS),yes,430,403.75,general,yes
+defense,,S0081,Defending Against Indirect Prompt Injection Attacks With Spotlighting,2025,CEUR Workshop Proceedings,yes,572,310.9,general,yes
+defense,,S0233,AttriGuard: Defeating Indirect Prompt Injection in LLM Agents via Causal Attribution of Tool Invocations,2026,USENIX Security Symposium,yes,84,168.0,agent,yes
+defense,,S0115,MELON: Provable Defense Against Indirect Prompt Injection Attacks in AI Agents,2025,International Conference on Machine Learning,yes,186,156.9,agent,yes

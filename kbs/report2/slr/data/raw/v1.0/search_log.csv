@@ -1,0 +1,2 @@
+timestamp,source,query,hits_reported,records_saved
+2026-12-13T10:05:14,arxiv,"ti:""prompt injection"" AND (abs:indirect OR abs:agent OR abs:agents OR abs:agentic OR abs:""LLM-integrated"" OR abs:retrieval OR abs:tool OR abs:tools OR abs:external OR abs:""third-party"" OR abs:email OR abs:web) AND submittedDate:[202201010000 TO 202612132359]",342,342
