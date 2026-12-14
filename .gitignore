@@ -52,3 +52,6 @@ $RECYCLE.BIN/
 *.tmp
 .cache/
 node_modules/
+
+# --- KBS report 2: downloaded study full texts ---
+kbs/report2/slr/data/fulltext/
