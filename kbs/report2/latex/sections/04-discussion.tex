@@ -1,0 +1,31 @@
+\section{Discussion}\label{sec:discussion}
+
+\subsection{Main findings}
+\paragraph*{The attacker currently has the advantage} Across the full-text studies, every defense that was attacked by an adversary who knew it lost much of its reported protection~\cite{S0046,S0015,S0459}. The only exceptions are a preference-optimized model~\cite{S0144} and a runtime causal test of tool calls~\cite{S0233}. Optimization no longer requires white-box access either: black-box search~\cite{S0419} and shadow-model attacks~\cite{S0459} reach the success rates of gradient attacks against closed models. A defense evaluated only against the hand-written templates of the benchmarks therefore says little about its robustness. This matches the call, repeated in RQ5, to make adaptive evaluation the norm.
+
+\paragraph*{Defenses are moving from inputs to actions} Early defenses tried to recognise injected \emph{text}: by perplexity, by a classifier, or by asking the model whether the data contains instructions. The full-text evidence suggests that this cannot succeed against an optimizing attacker, because the space of injections is open. Two directions now give the best trade-offs. The first changes the model so that data can no longer issue instructions (StruQ, SecAlign); it works where the application can mark the data explicitly, and it requires fine-tuning access. The second leaves the model unchanged and asks whether each \emph{action} is justified by the user's request (tool filtering, MELON, AttriGuard); it suits closed models but doubles inference cost and does not see attacks that act through the answer text.
+
+\paragraph*{Results are hard to compare} The same benchmark can yield different numbers depending on whether success means ``diverted'' or ``goal completed'', whether invalid outputs are counted, and whether a keyword, a sandbox check or an LLM judge decides. Only a third of the full-text studies report any measure of uncertainty. A reader comparing two defenses across papers should therefore compare their relative effect against a shared baseline on the same benchmark, not their absolute ASR.
+
+\paragraph*{Realism of the threat model matters} Two of the most recent studies change the picture of what an attack must achieve. In deployed retrieval systems, the hard part is getting the payload retrieved, not making the model follow it~\cite{S0419}; and in long web tasks, agents are often diverted but then fail to carry out the attacker's goal~\cite{S0162}. Both effects shrink as retrievers become more predictable and agents more capable, so robustness that rests on them will not last.
+
+\subsection{Implications for the thesis}
+The review locates the author's thesis precisely. Security operations account for \NSecOps{} of \NThree{} eligible studies, and only three of them study the log channel~\cite{S0436,S0283,S0388}. These three show that attacker-written log fields do reach and steer LLM analysts, but they use hand-written payloads, mostly against API models. The findings of RQ2--RQ4 suggest the next questions:
+\begin{itemize}
+  \item whether optimized attacks (gradient-based and LLM-driven) outperform templates when the payload must also fit the format constraints of a log field;
+  \item whether they transfer between local open-weight model families;
+  \item whether training-time defenses (SecAlign-style) and detectors keep their reported effect in this channel and under adaptive attack;
+  \item how to report all of this with utility (false negatives on real attacks) and uncertainty, following the better practices identified in RQ4.
+\end{itemize}
+These map directly onto the thesis research questions on susceptibility, attack method, transferability and defenses.
+
+\subsection{Threats to validity}\label{sec:threats}
+\paragraph*{Search coverage} Concept~1 is matched in titles only, so studies that treat prompt injection as one topic among several are missed by design. SpringerLink, ScienceDirect and Scopus were covered only through OpenAlex, and OpenAlex records without an abstract cannot match Concept~2. The quasi-gold standard measures this risk: after one documented revision, the string retrieves all ten known studies.
+
+\paragraph*{Selection bias} Screening was done by one reviewer with an LLM assistant proposing decisions, which may introduce errors that a second human reviewer would catch. To reduce the risk, every decision is recorded with its criterion, the author checked each proposed decision, and the rule was to include when in doubt. Twelve duplicates that automatic merging missed were found by hand at this stage, which shows that the records were read and not only filtered.
+
+\paragraph*{Sample} Only 15 of the \NThree{} eligible studies were reviewed in full text. Ranking by citations per year selects influential, mostly peer-reviewed studies. Their mean quality is probably higher than that of the eligible set, and the newest work of late 2026 is under-represented because it has had little time to be cited. Two choices reduce this bias. The selection rule was fixed in advance and stratified by contribution type. And the coverage results (RQ1) are computed over the whole eligible set rather than the sample.
+
+\paragraph*{Extraction and classification} Contribution type and setting were coded from titles and abstracts for the eligible set, and a study may span several settings while only its main one was recorded. Full-text extraction was done by one person and piloted on two studies. Reported numbers were copied from the studies and not reproduced.
+
+\paragraph*{Preprints and recency} Half of the eligible studies are preprints, and the field changes month by month. Preprints were included on purpose and flagged by QA6. The results describe the literature as of the search date, 2026-12-13.

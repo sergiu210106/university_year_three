@@ -1,0 +1,146 @@
+\section{Review Methodology}\label{sec:method}
+
+The review follows the guidelines of Kitchenham and Charters~\cite{kitchenham2007guidelines}. It has three phases: \emph{planning} (need for the review, research questions, protocol), \emph{conducting} (search, selection, quality assessment, data extraction, synthesis) and \emph{reporting}. The selection is reported in the style of a PRISMA flow diagram~\cite{page2021prisma}. All steps are scripted or recorded in CSV files, so that every number in this paper can be traced back to a record.
+
+\subsection{Protocol}
+Before any search was run, a review protocol was written. It fixes the research questions, the sources, the search string and how it is validated, the inclusion and exclusion criteria, the selection procedure, the quality checklist, the extraction form and the synthesis plan. The protocol is versioned, and every change made after the searches started is logged with its reason; one change was needed (Section~\ref{sec:validation}). The protocol and the data-extraction spreadsheet are submitted together with this report. The protocol defines \emph{what} will be done; the spreadsheet records \emph{what was found}, one row per full-text study, and is the source of every table in Section~\ref{sec:results}.
+
+\subsection{Sources}
+Four sources were searched (Table~\ref{tab:sources}). \textbf{arXiv} is included because most work on IPI appears there first, and much of it only there; excluding preprints would miss most of the field. \textbf{OpenAlex}~\cite{priem2022openalex} indexes peer-reviewed journals and proceedings from all major publishers, including Springer, Elsevier, USENIX, the ACL Anthology, IEEE and ACM. It was restricted to sources of type journal or conference, and it stands in for SpringerLink, ScienceDirect and Scopus, which offer no open search interface. \textbf{IEEE Xplore} and the \textbf{ACM Digital Library} were searched through their web interfaces and the results exported. arXiv and OpenAlex were queried by a script (\texttt{search.py}) that stores the raw results unchanged and logs the date, the exact query and the number of hits.
+
+\begin{table}[t]
+\centering
+\caption{Sources, search dates and number of records retrieved}\label{tab:sources}
+\footnotesize
+\begin{tabular}{@{}llr@{}}
+\toprule
+Source & How searched & Records \\
+\midrule
+arXiv & API, scripted (2026-12-13) & \NSrcArxiv \\
+OpenAlex & API, scripted (2026-12-13) & \NSrcOpenalex \\
+IEEE Xplore & Command Search, exported & \NSrcIeee \\
+ACM Digital Library & Advanced Search, exported & \NSrcAcm \\
+\midrule
+Total ($N_1$) & & \NOne \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Search string}
+The search string combines two concept groups, with OR inside each group and AND between them. The first concept is matched in the \emph{title}, so that prompt injection is the main subject of the paper rather than a passing mention. The second is matched in the \emph{abstract} and expresses the indirect setting: the injection reaches the model through data the application processes. In generic form:
+\begin{quote}\footnotesize\ttfamily
+TITLE("prompt injection") AND ABSTRACT(indirect OR agent OR agents OR agentic OR "LLM-integrated" OR retrieval OR tool OR tools OR external OR "third-party" OR email OR web OR data) AND YEAR 2022--2026
+\end{quote}
+The start year is 2022, before the first IPI paper~\cite{S0006}. The string was translated into each source's syntax (field prefixes \texttt{ti:}/\texttt{abs:} for arXiv, \texttt{title.search}/\texttt{abstract.search} filters for OpenAlex, \texttt{"Document Title"}/\texttt{"Abstract"} for IEEE Xplore and \texttt{Title}/\texttt{Abstract} for the ACM DL). All four forms are given in the protocol.
+
+\subsection{Search validation}\label{sec:validation}
+The recall of the string was checked against a \emph{quasi-gold standard}~\cite{zhang2011qgs}: a set of ten known in-scope studies collected for the author's thesis before the review began. They include the first IPI paper~\cite{S0006}, the two existing studies of injection through logs~\cite{S0436,S0388}, four defenses~\cite{S0150,S0144,S0116,S0081}, an attention-based detector~\cite{S0114} and two benchmarks~\cite{S0024,S0010}. The known studies are only used to measure the search; none was added by hand. The first version of the string retrieved 9 of the 10. The miss was ASTRA~\cite{S0114}, whose abstract describes the indirect setting as separating ``instructions and data'' and uses no other term of the second concept. The term \texttt{data} was added to the second concept (protocol v1.1), raising the arXiv results from 342 to \NSrcArxiv{} records. With the revised string all ten known studies are retrieved. The results of the first version are archived.
+
+\subsection{Selection criteria}
+Table~\ref{tab:criteria} lists the criteria. A study is included if it meets all inclusion criteria and no exclusion criterion. The central criterion, IC1, admits any study in which the injected text reaches the model through data the application processes, including the general instruction/data separation setting. Studies of direct injection or jailbreaking by the user (EC1) and of attacks that modify weights or training data (EC5) are out of scope.
+
+\begin{table}[t]
+\centering
+\caption{Inclusion (IC) and exclusion (EC) criteria}\label{tab:criteria}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}lY@{}}
+\toprule
+ID & Criterion \\
+\midrule
+IC1 & Proposes, attacks, defends against or empirically analyses prompt injection in which the injected instructions reach the LLM through data the application processes (documents, web pages, e-mails, files, tool or API outputs, logs, messages from other agents, or instruction/data separation in general). \\
+IC2 & Reports an empirical evaluation with quantitative results. \\
+IC3 & Published or first posted between 2022-01-01 and the search date. \\
+IC4 & Written in English. \\
+\midrule
+EC1 & Only direct prompt injection or jailbreaking by the user, with no untrusted data channel. \\
+EC2 & No empirical evaluation (position paper, conceptual work, tool description). \\
+EC3 & Secondary study (survey, SLR, SoK without new experiments). \\
+EC4 & Duplicate, or earlier/shorter version of an included study (the peer-reviewed or most complete version is kept). \\
+EC5 & Requires modifying model weights or training data (backdoors, poisoning), or not about LLMs. \\
+EC6 & Not a scholarly publication, or full text not available. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Selection procedure}
+Selection followed five steps; Fig.~\ref{fig:prisma} shows the number of studies left after each.
+\begin{enumerate}
+  \item \emph{Search.} The results of all sources were merged: $N_1=\NOne$ records.
+  \item \emph{Duplicate removal.} Records with the same DOI, the same arXiv identifier or the same normalized title were merged, keeping the published version's metadata (\texttt{merge.py}). This removed \NDup{} duplicates, mostly preprints also indexed by OpenAlex with their published version: $N_2=\NTwo$.
+  \item \emph{Title and abstract screening.} Each record was checked against the criteria, and the decision was recorded together with the criterion that excluded it. When in doubt, the record was kept. \NExECFour{} further duplicates were found at this stage: preprints whose title had changed on publication. Of the $N_2$ records, \NExclTA{} were excluded, leaving the \emph{eligible set} of $N_3=\NThree$ primary studies. For each eligible study the primary contribution (attack, defense, benchmark, or empirical analysis) and the application setting were also coded at this stage.
+  \item \emph{Full-text review of a sample.} As the course allows, the full-text review covers a manageable sample of the eligible set, chosen by a fixed rule (Section~\ref{sec:sample}). The criteria were applied again on the full text.
+  \item \emph{Final inclusion}: the full-text studies that pass are included, $N_5=\NFive$.
+\end{enumerate}
+
+Screening was done by a single reviewer with the help of an LLM assistant, which proposed a decision and a reason for each record from its title and abstract. The author checked every proposed decision against the criteria and resolved the borderline ones. This is discussed as a threat to validity in Section~\ref{sec:threats}.
+
+\begin{figure}[t]
+\centering
+\footnotesize
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=1pt, align=center, text width=3.5cm, minimum height=0.8cm, inner sep=2pt},
+  side/.style={draw, rounded corners=1pt, align=left, text width=3.7cm, inner sep=3pt, fill=gray!8},
+  arr/.style={-{Stealth[length=4pt]}, thick},
+  node distance=0.45cm]
+\node[box] (id) {Records identified ($N_1$ = \NOne)\\ \scriptsize arXiv \NSrcArxiv, OpenAlex \NSrcOpenalex,\\ \scriptsize IEEE \NSrcIeee, ACM \NSrcAcm};
+\node[box, below=of id] (scr) {Records screened on title and abstract ($N_2$ = \NTwo)};
+\node[box, below=of scr] (el) {Eligible primary studies ($N_3$ = \NThree)};
+\node[box, below=of el] (ft) {Full text assessed\\($N_4$ = \NFour)};
+\node[box, below=of ft, fill=peer!15] (inc) {Studies included\\($N_5$ = \NFive)};
+\node[side, right=0.35cm of id] (dup) {Duplicates removed: \NDup};
+\node[side, right=0.35cm of scr] (ex) {Excluded: \NExclTA\\ \scriptsize EC1 \NExECOne, EC2 \NExECTwo, EC3 \NExECThree, EC4 \NExECFour,\\ \scriptsize EC5 \NExECFive, EC6 \NExECSix, IC1 \NExICOne, IC4 \NExICFour};
+\node[side, right=0.35cm of el] (ns) {Not sampled: \NNotSampled\\ \scriptsize coded on title/abstract; used for RQ1 and trends};
+\node[side, right=0.35cm of ft] (fx) {Excluded on full text: \NFtExcl\\ \scriptsize IC2 (no quantitative results)};
+\draw[arr] (id) -- (scr); \draw[arr] (scr) -- (el); \draw[arr] (el) -- (ft); \draw[arr] (ft) -- (inc);
+\draw[arr] (id) -- (dup); \draw[arr] (scr) -- (ex); \draw[arr] (el) -- (ns); \draw[arr] (ft) -- (fx);
+\end{tikzpicture}
+\caption{Study selection flow (PRISMA style). The eligible set answers RQ1; the included full-text studies answer RQ2--RQ5.}\label{fig:prisma}
+\end{figure}
+
+\subsection{Full-text sample}\label{sec:sample}
+The full-text review covers 15 studies, chosen by a rule fixed in the protocol rather than by preference. The eligible set was split into three strata by primary contribution: \emph{attack}, \emph{defense}, and \emph{benchmark or empirical analysis}. Five studies were taken from each stratum. Within a stratum, studies were ranked by citations per year since publication (from OpenAlex), so that older papers are not favoured, with ties going to peer-reviewed studies. If a study failed the criteria on its full text, the next one in the ranking replaced it. This happened once: the paper that introduced IPI~\cite{S0006} demonstrates the attacks on real applications only qualitatively, without success rates, so it fails IC2. It is cited as background, and the next attack study~\cite{S0419} took its place.
+
+RQ1 and the publication trends are answered over the whole eligible set, using the title/abstract coding, so that the coverage findings do not depend on the sample.
+
+\subsection{Quality assessment}
+Each full-text study was scored on the seven questions in Table~\ref{tab:qa}, with yes~=~1, partly~=~0.5 and no~=~0, for a maximum of 7. Scores are not used to exclude studies; they are reported and used to qualify findings that rest on weaker studies.
+
+\begin{table}[t]
+\centering
+\caption{Quality assessment checklist}\label{tab:qa}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}lY@{}}
+\toprule
+ID & Question \\
+\midrule
+QA1 & Are the aims and research questions clearly stated? \\
+QA2 & Is the threat model (attacker capability, knowledge, goal) explicitly defined? \\
+QA3 & Is the experimental setup (models, data, trials, parameters) described well enough to reproduce? \\
+QA4 & Is the evaluation two-sided: attack success \emph{and} utility, or false positives for detectors? \\
+QA5 & Are code, data or benchmarks publicly available? \\
+QA6 & Has the study been peer-reviewed? (partly: workshop) \\
+QA7 & Are limitations or threats to validity discussed? \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Data extraction}
+Data were extracted into a spreadsheet with one row per full-text study. The fields are grouped as follows:
+\begin{itemize}
+  \item \emph{bibliographic}: title, authors, year, venue, venue type, citations;
+  \item \emph{classification}: contribution, setting, injection channel;
+  \item \emph{RQ2}: attack technique, attacker access, adaptive attack, transferability tested;
+  \item \emph{RQ3}: defense, pipeline stage, tested against adaptive attacks, reported effectiveness;
+  \item \emph{RQ4}: benchmarks and datasets, target models (open-weight and closed), metrics, utility reported, statistical treatment;
+  \item \emph{RQ5}: stated limitations and open challenges;
+  \item key results and findings, and the seven quality scores.
+\end{itemize}
+The form was piloted on two studies of different types~\cite{S0081,S0046} before the rest were extracted. No field had to be changed.
+
+\subsection{Synthesis}
+The studies use different models, benchmarks and metrics, so their results cannot be pooled in a meta-analysis. The synthesis is therefore descriptive and narrative:
+\begin{itemize}
+  \item counts and charts over the eligible set (per year, venue type, contribution, setting), produced by a script (\texttt{synthesis.py}) from the screening data;
+  \item one table per research question over the full-text studies;
+  \item a narrative synthesis of agreements, contradictions and trends.
+\end{itemize}

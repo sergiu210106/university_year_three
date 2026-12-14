@@ -1,0 +1,22 @@
+\section{Introduction}\label{sec:intro}
+
+Large language models (LLMs) are no longer used only as chat assistants. They are embedded in applications that read external content on the user's behalf, such as retrieval-augmented question answering, e-mail and browsing assistants, coding agents, and tool-using agents that call APIs, as well as security copilots that read logs and alerts. An LLM receives its instructions and the data it processes as one sequence of tokens, with no channel that marks which part is trusted. Text inside the data can therefore be read, and followed, as an instruction. When the attacker plants such text in content the application later processes, rather than typing it into the prompt, the attack is called \emph{indirect prompt injection} (IPI)~\cite{S0006}. Prompt injection is ranked as the first risk in the OWASP Top~10 for LLM applications~\cite{owasp2025llm}, and the agents studied in recent benchmarks can be led by a single injected message to send e-mails, transfer money or leak files~\cite{S0010,S0024}.
+
+Since 2023 the literature on IPI has grown very quickly. Most of it is published first, and often only, as arXiv preprints. Attacks range from hand-written payloads to gradient-based and black-box optimization; defenses act at very different points of the pipeline, from input detectors and prompt formatting to fine-tuning and changes to the agent's architecture; and each study evaluates on its own benchmark with its own threat model and metrics. As a result it is hard to answer basic questions: which settings have been studied and which have not, how strong attacks are relative to defenses, and how far reported numbers can be compared.
+
+Several secondary studies on prompt injection already exist; our search found \NExECThree{} (excluded as primary studies by criterion EC3). Some are narrative reviews of direct and indirect injection together~\cite{S0452,S0227} or of threats to agent ecosystems in general~\cite{S0100}. A PRISMA-based review maps 81 peer-reviewed studies up to October~2025 onto the MITRE ATLAS framework, but it excludes preprints~\cite{S0226}. A systematization of knowledge compares defense lines and audits how benchmarks report results~\cite{S0228}. This review differs from them in three ways. It is restricted to the \emph{indirect} setting. It includes preprints, where most of this field is published, and runs up to December~2026. And it quantifies which application settings are covered over all \NThree{} eligible studies, with an explicit look at security operations, alongside a full-text analysis of attacks, defenses and evaluation practice.
+
+The review also serves as the related-work basis of the author's bachelor's thesis, which studies \emph{log-substrate} prompt injection: attacker-controlled fields in Linux host logs that are read by a local, open-weight LLM acting as a security-operations (SOC) copilot. Report~1 of this course gave the theoretical background for that threat. The present review asks what the literature already knows about IPI in general, and where security operations sit in it.
+
+\subsection{Research questions}
+The review answers five research questions:
+\begin{itemize}
+  \item \textbf{RQ1} Through which \emph{channels} are injected instructions delivered, and in which \emph{application settings} has IPI been studied?
+  \item \textbf{RQ2} Which \emph{attack techniques} are used to craft injected instructions, and what \emph{attacker access} (white-, grey-, black-box) do they assume?
+  \item \textbf{RQ3} Which \emph{defenses} have been proposed, at which \emph{stage} of the pipeline do they act, and how effective are they reported to be, including against \emph{adaptive} attacks?
+  \item \textbf{RQ4} How are attacks and defenses \emph{evaluated}: with which benchmarks, target models and metrics?
+  \item \textbf{RQ5} Which \emph{limitations and open challenges} do the studies report?
+\end{itemize}
+
+\subsection{Structure}
+Section~\ref{sec:method} describes the review protocol: sources, search string and its validation, selection criteria and procedure, quality assessment, data extraction and synthesis. Section~\ref{sec:results} presents the results, first as an overview of the eligible studies and then per research question. Section~\ref{sec:discussion} discusses the findings, their implications and the threats to the validity of the review. Section~\ref{sec:conclusion} concludes.

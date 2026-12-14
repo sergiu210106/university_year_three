@@ -1,0 +1,12 @@
+\section{Conclusions and Future Work}\label{sec:conclusion}
+
+This review followed the Kitchenham and Charters guidelines to map the literature on indirect prompt injection against LLM-integrated applications and agents. Four sources returned \NOne{} records, of which \NThree{} primary studies were eligible and \NFive{} were reviewed in full text. The answers to the research questions are as follows.
+\begin{itemize}
+  \item \textbf{RQ1.} Research concentrates on tool-using agents and general LLM applications, with fast growth in agents since 2025. Settings such as e-mail, coding and computer-use agents, and security operations (\NSecOps{} studies) remain thin.
+  \item \textbf{RQ2.} Attacks have moved from hand-written templates to optimization. White-box gradient attacks are now joined by black-box and no-box attacks that transfer to closed models.
+  \item \textbf{RQ3.} Input-level detection and prompt-level defenses fail against optimized or adaptive attacks. Preference-optimized training and action-level runtime checks give the best reported robustness, each with its own cost and scope.
+  \item \textbf{RQ4.} Evaluation relies on a few reusable benchmarks, mainly AgentDojo and InjecAgent, but metrics are defined inconsistently, utility is not always reported, and uncertainty rarely is.
+  \item \textbf{RQ5.} The open challenges are adaptive evaluation, the missing architectural boundary between instructions and data, realistic threat models, and attacks outside the monitored channel.
+\end{itemize}
+
+Future work on the review itself would add a second screener to measure agreement, extend the full-text analysis to the security-operations studies, and repeat the search as the field moves. The author's thesis builds on the gap identified here. It evaluates optimized injection through attacker-written log fields against local open-weight SOC copilots, together with trained and inference-time defenses, under the evaluation practices this review found missing.

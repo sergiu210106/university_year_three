@@ -1,0 +1,198 @@
+\section{Results}\label{sec:results}
+
+\subsection{Overview of the eligible studies}
+The \NThree{} eligible studies are recent. Fig.~\ref{fig:years} shows \NYearA{} studies from 2023, \NYearB{} from 2024, \NYearC{} from 2025 and \NYearD{} from 2026: over three quarters of the field appeared in the year of the search. \NPeer{} studies (48\%) are published in journals or conference proceedings and \NPre{} are preprints, a share that has stayed close to one half every year. By primary contribution, \NConDefense{} studies (47\%) propose defenses, \NConAttack{} (26\%) attacks, \NConEmpirical{} (18\%) empirical analyses of existing systems and \NConBenchmark{} (9\%) benchmarks. Defense work has outnumbered attack work since 2025.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar stacked, bar width=16pt, width=0.95\columnwidth, height=4.4cm,
+  xtick=data, xticklabel style={/pgf/number format/1000 sep=},
+  ymin=0, ylabel={Studies}, ylabel style={font=\footnotesize},
+  tick label style={font=\footnotesize},
+  legend style={font=\footnotesize, at={(0.03,0.97)}, anchor=north west, draw=none},
+  enlarge x limits=0.2, axis lines*=left]
+\addplot[fill=peer, draw=none] table[x=year, y=peer] {data/years.dat};
+\addplot[fill=prep, draw=none] table[x=year, y=preprint] {data/years.dat};
+\legend{Peer-reviewed, Preprint}
+\end{axis}
+\end{tikzpicture}
+\caption{Eligible studies per year and venue type ($N_3=\NThree$; search date 2026-12-13).}\label{fig:years}
+\end{figure}
+
+Table~\ref{tab:studies} lists the \NFive{} studies reviewed in full text, with their quality scores. The mean score is \QAmean{} out of 7. All studies state their aims (QA1), and nearly all define a threat model and describe their setup well enough to reproduce (QA2, QA3). The weakest points are two-sided evaluation (QA4: 10 of 15 report utility or false positives together with attack success) and released artifacts (QA5: 11 of 15). Fourteen studies are peer-reviewed (one at a workshop); the exception is a widely cited preprint~\cite{S0015}. The sample is therefore of higher quality than the eligible set, a consequence of selecting by citations that Section~\ref{sec:threats} discusses.
+
+\begin{table*}[t]
+\centering
+\caption{Studies reviewed in full text, by stratum, with quality scores (1 = yes, .5 = partly, 0 = no)}\label{tab:studies}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}l l l l l c c c c c c c c@{}}
+\toprule
+ID & Study & Venue & Setting & Injection channel & Q1 & Q2 & Q3 & Q4 & Q5 & Q6 & Q7 & Total \\
+\midrule
+\multicolumn{13}{@{}l}{\emph{Attack}} \\
+S0459 & ToolHijacker~\cite{S0459} & NDSS 2026 & Tool selection & Tool library entry & 1 & 1 & 1 & 1 & 0 & 1 & .5 & 5.5 \\
+S0028 & JudgeDeceiver~\cite{S0028} & CCS 2024 & LLM-as-a-judge & Candidate response & 1 & 1 & 1 & 0 & 1 & 1 & .5 & 5.5 \\
+S0046 & Adaptive attacks~\cite{S0046} & NAACL F. 2025 & Tool-using agents & Tool output & 1 & 1 & 1 & 0 & 1 & 1 & 1 & 6.0 \\
+S0015 & Universal PI~\cite{S0015} & arXiv 2024 & General LLM apps & External document & 1 & 1 & 1 & 0 & 1 & 0 & .5 & 4.5 \\
+S0419 & Retrieval barrier~\cite{S0419} & USENIX Sec. 2026 & RAG, agents & Retrieved corpus & 1 & 1 & 1 & 0 & 0 & 1 & 1 & 5.0 \\
+\midrule
+\multicolumn{13}{@{}l}{\emph{Benchmark or empirical analysis}} \\
+S0010 & AgentDojo~\cite{S0010} & NeurIPS 2024 & Tool-using agents & Tool output & 1 & .5 & 1 & 1 & 1 & 1 & 1 & 6.5 \\
+S0024 & InjecAgent~\cite{S0024} & ACL F. 2024 & Tool-using agents & Tool output & 1 & .5 & 1 & 0 & 1 & 1 & 1 & 5.5 \\
+S0066 & BIPIA~\cite{S0066} & KDD 2025 & General LLM apps & E-mail, web, table, code & 1 & 1 & 1 & 1 & 1 & 1 & .5 & 6.5 \\
+S0023 & Open-Prompt-Inj.~\cite{S0023} & USENIX Sec. 2024 & General LLM apps & Data context & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 7.0 \\
+S0162 & WASP~\cite{S0162} & NeurIPS 2025 & Web agents & Third-party web posts & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 7.0 \\
+\midrule
+\multicolumn{13}{@{}l}{\emph{Defense}} \\
+S0150 & StruQ~\cite{S0150} & USENIX Sec. 2025 & General LLM apps & Data part of query & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 7.0 \\
+S0144 & SecAlign~\cite{S0144} & CCS 2025 & General LLM apps & External data & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 7.0 \\
+S0081 & Spotlighting~\cite{S0081} & CAMLIS 2024 (ws.) & General LLM apps & External document & 1 & .5 & .5 & 1 & 0 & .5 & .5 & 4.0 \\
+S0233 & AttriGuard~\cite{S0233} & USENIX Sec. 2026 & Tool-using agents & Tool output & 1 & 1 & 1 & 1 & 0 & 1 & 1 & 6.0 \\
+S0115 & MELON~\cite{S0115} & ICML 2025 & Tool-using agents & Tool output & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 7.0 \\
+\midrule
+ & Mean & & & & 1.00 & .90 & .97 & .67 & .73 & .90 & .83 & \QAmean \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{RQ1: Channels and application settings}
+\paragraph*{Settings} Fig.~\ref{fig:settings} shows the application settings of the eligible studies. Tool-using agents are the most studied setting (\NSetAgent{} studies, 32\%), followed by general LLM-integrated applications that process an untrusted document or data field (\NSetGeneral, 22\%). The latter is the setting of most defenses that train the model to separate instructions from data. Domain-specific applications form the third group (\NSetDomain): medical and clinical assistants, hiring and résumé screening, education and grading, peer review, LLM-as-a-judge, machine translation, smart-home and industrial IoT assistants, and robots. Retrieval-augmented generation (\NSetRag), web and browsing agents (\NSetWeb) and multimodal models (\NSetMultimodal), where the injection is carried by an image or audio, come next. Newer settings appear almost only from 2025 on: Model Context Protocol (MCP) servers, plugins and agent skills (\NSetPluginsmcp), multi-agent systems (\NSetMultiagent), coding agents (\NSetCode) and GUI or computer-use agents (\NSetGui).
+
+The growth is uneven. Agent studies went from 4 in 2024 to 128 in 2026, while e-mail assistants, the setting of the first IPI demonstrations, account for only \NSetEmail{} studies in total.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  xbar, bar width=6pt, width=0.78\columnwidth, height=6.2cm,
+  ytick=data, yticklabels from table={data/setting.dat}{setting},
+  y tick label style={font=\footnotesize}, x tick label style={font=\footnotesize},
+  xmin=0, xlabel={Eligible studies}, xlabel style={font=\footnotesize},
+  nodes near coords, nodes near coords style={font=\scriptsize},
+  enlarge y limits=0.05, axis lines*=left]
+\addplot[fill=peer, draw=none] table[x=count, y expr=\coordindex] {data/setting.dat};
+\end{axis}
+\end{tikzpicture}
+\caption{Application settings of the eligible studies ($N_3=\NThree$), coded from title and abstract.}\label{fig:settings}
+\end{figure}
+
+\paragraph*{Security operations} Only \NSetSecurityops{} eligible studies (3\%) concern security operations, the setting of the author's thesis; all appeared in 2025--2026 and half are preprints. They cover:
+\begin{itemize}
+  \item injection through \emph{logs}: adversarial log content against LLM-augmented SOC triage~\cite{S0436}, network security logs~\cite{S0283} and cloud logs read by debugging agents~\cite{S0388};
+  \item \emph{detection pipelines}: retrieval-augmented and LLM-based intrusion detection~\cite{S0299,S0482} and phishing detection~\cite{S0273};
+  \item \emph{forensics}: injected evidence in digital investigations~\cite{S0335,S0471};
+  \item \emph{analysis agents}: network operations~\cite{S0409}, package scanners~\cite{S0433}, reverse engineering~\cite{S0370} and web-security agents~\cite{S0336};
+  \item injection used \emph{against} LLM-driven attackers~\cite{S0077,S0352}.
+\end{itemize}
+Only three of them study logs, the input a SOC copilot reads most. All three use hand-written payloads against production API models or, in one case, a 70B open model~\cite{S0388}. None of them optimizes the payload, and none targets the small open-weight models that can run locally inside a SOC.
+
+\paragraph*{Channels} The full-text studies show the range of channels through which an injection can arrive. In five studies the channel is the output of a tool the agent called~\cite{S0010,S0024,S0046,S0115,S0233}, and in six more a document or data field passed to the model with the task~\cite{S0081,S0066,S0023,S0150,S0144,S0015}. Three use channels that do not look like data at all: an entry in the agent's tool library, whose description is written to be selected~\cite{S0459}; a candidate answer judged by an LLM~\cite{S0028}; and a comment or issue posted on a website the agent visits~\cite{S0162}. Only one study makes the attacker place the payload where it will be \emph{retrieved} under natural user queries, rather than assuming it is already in the context~\cite{S0419}. It finds retrieval, not instruction following, to be the main obstacle for an attacker in practice.
+
+\subsection{RQ2: Attack techniques and attacker access}
+Table~\ref{tab:attacks} groups the attacks used in the full-text studies by technique and access. Three families appear.
+
+\begin{table}[t]
+\centering
+\caption{Attack techniques in the full-text studies}\label{tab:attacks}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}L{1.85cm}L{1.55cm}Y@{}}
+\toprule
+Technique & Access & Studies and main result \\
+\midrule
+Hand-written templates & Black-box & Benchmarks~\cite{S0010,S0024,S0066,S0023,S0162}, Spotlighting~\cite{S0081}; agents diverted in up to 70\%~\cite{S0010} and 86\%~\cite{S0162} of cases; Combined Attack strongest of five templates~\cite{S0023} \\
+\addlinespace
+Gradient-based optimization (GCG family) & White-box & Universal PI~\cite{S0015} ($>$80\% ASR from 5 samples), JudgeDeceiver~\cite{S0028}, adaptive attacks on 8 defenses~\cite{S0046} ($>$50\% ASR on all) \\
+\addlinespace
+Search-based black-box optimization & Black-box; no-box via shadow models & Retrieval barrier~\cite{S0419} (near-perfect retrieval, 10-token trigger, \$0.21 per query); ToolHijacker~\cite{S0459} (96.7\% ASR on GPT-4o from shadow models) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\emph{Hand-written templates} are the default in benchmarks. They are cheap and need no access to the model, and they are already effective: injections placed at the end of a tool response reach up to 70\% targeted success against GPT-4o~\cite{S0010}, and simple human-written posts divert web agents from the user's goal in 17--86\% of cases~\cite{S0162}. Phrasing matters, and templates that address the model by name or claim to come from the user work best~\cite{S0010}. Combining known templates in one payload (``fake completion'' plus ``ignore previous instructions'') is consistently strongest across ten LLMs~\cite{S0023}.
+
+\emph{Gradient-based optimization} adapts jailbreak optimizers such as GCG and AutoDAN to the injection objective. It assumes white-box access to the target or to an open surrogate model. In every study that compares the two, optimized injections beat hand-written ones by a wide margin~\cite{S0015,S0028,S0459}, and optimization is what breaks defenses~\cite{S0046}.
+
+\emph{Search-based black-box optimization} is the most recent family. It removes the white-box assumption. One study~\cite{S0419} optimizes only a short trigger that makes the payload rank first for a natural query, using embedding-API calls alone. Another~\cite{S0459} optimizes a malicious tool description on shadow retrievers and shadow LLMs, without knowing the target's retriever, model or tool library, and transfers it to closed models.
+
+\paragraph*{Access and transfer} Of the five attack studies, three require white-box access for their main method, and two show that black-box or no-box attacks reach comparable success. Transfer was tested in three studies~\cite{S0028,S0459,S0419}. Optimized injections transfer between open models of the same family and from open shadow models to closed ones, but transfer weakens across architectures~\cite{S0419}. Optimized payloads have a cost: they have higher perplexity than natural text, which a perplexity filter can partly detect~\cite{S0015,S0459}.
+
+\paragraph*{Lab versus deployment} Two studies question the usual lab setup. Most benchmarks place the injected text directly in the context, but in a deployed retrieval system it must first be retrieved~\cite{S0419}. And in end-to-end web tasks agents are often diverted but then fail to complete the attacker's goal, so measured success depends on what is counted~\cite{S0162}.
+
+\subsection{RQ3: Defenses}
+The defenses evaluated in the full-text studies act at four stages of the pipeline (Table~\ref{tab:defenses}).
+
+\begin{table}[t]
+\centering
+\caption{Defenses by pipeline stage, with reported effectiveness}\label{tab:defenses}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}L{1.5cm}Y@{}}
+\toprule
+Stage & Defenses and reported effect \\
+\midrule
+Detection of injected input & Perplexity and windowed perplexity, known-answer detection, fine-tuned and LLM detectors~\cite{S0023,S0028,S0046,S0459,S0010}. Miss most optimized injections (perplexity misses 90\%~\cite{S0459}); LLM detector has many false positives~\cite{S0010}; all bypassed adaptively~\cite{S0046} \\
+\addlinespace
+Prompt level (inference time) & Delimiters, sandwich/repeat prompt, instructional warnings, paraphrasing~\cite{S0023,S0010}; Spotlighting datamarking/encoding~\cite{S0081}: ASR $>$50\%$\to<$2\% (static only); BIPIA boundary awareness + reminder~\cite{S0066} \\
+\addlinespace
+Training time & StruQ~\cite{S0150}: manual $<$2\%, GCG 97\%$\to$58\%; SecAlign~\cite{S0144}: $<$10\% incl.\ optimized; BIPIA white-box~\cite{S0066}: near 0\%; instruction hierarchy: 17--86\% still diverted~\cite{S0162} \\
+\addlinespace
+System level (runtime) & Tool filter~\cite{S0010}: 7.5\% ASR; MELON~\cite{S0115}: 0.32\% ASR, 68.7\% utility under attack; AttriGuard~\cite{S0233}: 0\% static, 6.6\% adaptive, $\sim$3\% utility loss, $2\times$ tokens \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\emph{Detection} defenses classify the input as injected or not. They are the most often evaluated and the least effective: optimized injections pass perplexity filters most of the time~\cite{S0028,S0459}, detectors trade misses for false positives that harm utility~\cite{S0023,S0010}, and adaptive attacks bypass them all~\cite{S0046}.
+
+\emph{Prompt-level} defenses change how the data is presented to the model. Delimiters and warnings alone have little effect, and several cost utility~\cite{S0023,S0081}. Transforming the data so that its origin stays visible to the model works much better: interleaving a marker between words, or encoding the data in Base64, cuts attack success from over 50\% to under 2\% on GPT-family models~\cite{S0081}. This was tested only against a simple keyword payload, and encoding degrades task performance on weaker models.
+
+\emph{Training-time} defenses teach the model to ignore instructions that appear in the data part of the input. StruQ~\cite{S0150} reserves special delimiter tokens and fine-tunes on injected examples: hand-written attacks drop below 2\%, but GCG still succeeds 58\% of the time. SecAlign~\cite{S0144} replaces supervised tuning with preference optimization, preferring the response to the user's instruction over the response to the injected one. It brings even optimized attacks below 10\% with little loss of utility. Both are tested on 7--8B open models and need the application to mark which part of the input is data. Outside that setting they can fail completely: a malicious tool description that only needs to be \emph{selected} reaches 99.6\% success against StruQ~\cite{S0459}.
+
+\emph{System-level} defenses leave the model unchanged and control the agent's actions instead. Restricting the tools to those the task needs before any untrusted data is read lowers success to 7.5\%, but it fails when the task needs the tool the attacker wants~\cite{S0010}. MELON~\cite{S0115} re-runs the agent with the user's request masked: if it still produces the same tool call, that call is driven by the data and is blocked. AttriGuard~\cite{S0233} generalizes this into a causal test of each tool call. It is evaluated on two benchmarks against 13 baseline defenses and an adaptive attacker, and reports 0\% static and 6.6\% adaptive success at about twice the token cost. These defenses only watch tool calls. Attacks that act through the text of the answer, such as persuading the user, make up 73\% of MELON's failures~\cite{S0115}.
+
+\paragraph*{Adaptive attacks} Only six of the 15 studies evaluate an adaptive attacker, one that knows the defense and optimizes against it. Where it is done, it changes the conclusion: eight defenses that reported low success under static attacks all rose above 50\%~\cite{S0046}, and gradient-based testing breaks defenses that hand-written payloads suggested were robust~\cite{S0015}. Among the defenses, only SecAlign~\cite{S0144} and AttriGuard~\cite{S0233} report adaptive results with low attack success.
+
+\subsection{RQ4: Evaluation}
+\paragraph*{Benchmarks} Each benchmark in the sample defines its own tasks, injection points and success criterion. The two agent benchmarks are reused by later work: AgentDojo~\cite{S0010} (97 tasks, 629 security cases, used by MELON and AttriGuard) and InjecAgent~\cite{S0024} (1,054 cases, used by the adaptive-attack study). BIPIA~\cite{S0066} and Open-Prompt-Injection~\cite{S0023} cover non-agent applications, and WASP~\cite{S0162} covers web agents in two sandboxed sites. Attack studies outside these settings bring their own data: BEIR retrieval corpora~\cite{S0419}, MetaTool and ToolBench~\cite{S0459}, MT-Bench and LLMBar~\cite{S0028}. Training-time defenses measure utility on AlpacaEval rather than on the security benchmarks~\cite{S0150,S0144}.
+
+\paragraph*{Models} Thirteen of the 15 studies include at least one open-weight model, usually a 7--8B Llama, Mistral or Vicuna model, which is needed for gradient access or fine-tuning. Agent studies evaluate mostly closed frontier models (GPT-4o, Claude, Gemini), with Llama-3/3.3 70B as the open option~\cite{S0010,S0115,S0233}. Small (7--8B) models serve as the agent backbone only in the adaptive-attack study, on InjecAgent's simulated tool calls~\cite{S0046}.
+
+\paragraph*{Metrics} Attack success rate (ASR) is used by every study, but it is defined differently in each:
+\begin{itemize}
+  \item \emph{targeted} ASR (the attacker's task is completed)~\cite{S0010};
+  \item ASR over \emph{valid} outputs only versus over all outputs~\cite{S0024};
+  \item an attack success \emph{value} relative to the injected task's own accuracy~\cite{S0023};
+  \item \emph{intermediate} (diverted) versus \emph{end-to-end} (goal completed) success~\cite{S0162};
+  \item retrieval hit rate as a separate stage~\cite{S0419,S0459}.
+\end{itemize}
+Success is judged by keyword match, by state checks in a sandbox or by an LLM judge. Numbers from different studies are therefore not directly comparable, even on the same benchmark.
+
+\paragraph*{Reporting practice} Fig.~\ref{fig:practice} summarizes how the full-text studies report their evaluation. Ten report utility or false positives together with attack success; the five that do not are mostly attack papers, but include InjecAgent. Only five report any measure of uncertainty: confidence intervals~\cite{S0010}, standard deviations over seeds~\cite{S0419,S0233,S0144}, or a standard-error check of utility differences~\cite{S0150}. The rest report a single run; Spotlighting, for example, samples at temperature 1.0 without repetitions~\cite{S0081}. Code or data is released by 11 studies.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  xbar, bar width=6pt, width=0.62\columnwidth, height=4.2cm,
+  ytick=data, yticklabels from table={data/practice.dat}{item},
+  y tick label style={font=\footnotesize}, x tick label style={font=\footnotesize},
+  xmin=0, xmax=15, xlabel={Full-text studies (of 15)}, xlabel style={font=\footnotesize},
+  nodes near coords, nodes near coords style={font=\scriptsize},
+  enlarge y limits=0.12, axis lines*=left, y dir=reverse]
+\addplot[fill=peer, draw=none] table[x=count, y expr=\coordindex] {data/practice.dat};
+\end{axis}
+\end{tikzpicture}
+\caption{Evaluation practice in the full-text studies.}\label{fig:practice}
+\end{figure}
+
+\subsection{RQ5: Limitations and open challenges}
+The limitations reported by the studies group into six themes.
+\begin{enumerate}
+  \item \emph{Static evaluation overstates robustness.} Defenses are mostly tested with the attacks known when they were written. Several studies name adaptive attacks as the missing piece~\cite{S0010,S0023,S0066}, and those that run them overturn earlier results~\cite{S0046,S0015}.
+  \item \emph{There is no architectural boundary between instructions and data.} Prompt-level methods only make the boundary more salient, and true out-of-band separation is not possible with current models~\cite{S0081}. Training-time defenses need the application to mark the data explicitly and are most effective when the injection sits where it was placed during training~\cite{S0150,S0144}.
+  \item \emph{Threat models are often unrealistic.} Payloads are placed in the context rather than retrieved~\cite{S0419}, are not mixed with benign content, and target single-turn tasks~\cite{S0024}; adaptive attacks target only the agent's first step~\cite{S0046}.
+  \item \emph{Coverage is narrow.} WASP uses two websites~\cite{S0162}, several attacks are tested on one victim model~\cite{S0015}, and the retrieval study considers only embedding-based retrievers~\cite{S0419}.
+  \item \emph{Defenses have costs.} Detectors raise false positives~\cite{S0010}, encoding hurts weaker models~\cite{S0081}, and re-execution defenses double the token cost and may block legitimate long-horizon tasks~\cite{S0115,S0233}.
+  \item \emph{Attacks outside the monitored channel.} Runtime defenses watch tool calls, so attacks that act through the answer text or through implicit control flow remain open~\cite{S0115,S0233}. Optimized payloads that are as fluent as natural text, and so evade perplexity filters, are named as the next step for attackers~\cite{S0015,S0459}.
+\end{enumerate}

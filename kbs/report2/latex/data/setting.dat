@@ -1,0 +1,13 @@
+setting count
+{E-mail agents} 6
+{GUI / computer-use} 7
+{Coding agents} 10
+{Multi-agent} 14
+{Security operations} 14
+{MCP / plugins / skills} 16
+{Multimodal} 30
+{Web agents} 33
+{RAG} 37
+{Domain-specific} 51
+{General LLM apps} 101
+{Tool-using agents} 150
