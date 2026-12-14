@@ -1,6 +1,6 @@
 # Report 1 Study Brief: Theoretical Foundations of Prompt Injection Against LLM Security Copilots
 
-A learning companion to `kbs/report1/` (the LaTeX report). It follows the same order as the report, but explains every concept from intuition to formula, so you can understand it, write the prose, and present it.
+A learning companion to `kbs/report1/latex/` (the LaTeX report). It follows the same order as the report, but explains every concept from intuition to formula, so you can understand it, write the prose, and present it.
 
 **How to read this:** each chapter builds on the previous one. Every chapter ends with a **"Say it in one breath"** line, the sentence you should be able to say from memory. Chapter 9 is the presentation script, chapter 10 the questions you're likely to get, and chapter 11 a self-test.
 
