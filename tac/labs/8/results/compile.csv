@@ -1,0 +1,6 @@
+implementation,step,level,median_seconds
+yacc,bison+flex,-,0.12030809649877483
+genai,gcc,-O0,0.7853884455034859
+yacc,gcc,-O0,0.32664151200151537
+genai,gcc,-O2,2.6323084870091407
+yacc,gcc,-O2,1.2455174155038549

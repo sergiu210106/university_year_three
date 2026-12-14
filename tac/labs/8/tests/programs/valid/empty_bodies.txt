@@ -1,0 +1,3 @@
+DEF empty BEGIN END
+IF a > 1 THEN END
+FOR x IN y END

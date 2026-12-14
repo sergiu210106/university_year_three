@@ -1,0 +1,2 @@
+OUTPUT "ab
+OUTPUT x

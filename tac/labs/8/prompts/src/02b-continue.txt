@@ -1,0 +1,6 @@
+Your previous turn was cut off by a usage limit before you finished. The files are as you
+left them: gen_unicode_tables.py exists, and util.c and the Makefile are partly changed.
+Please finish the fix described in my previous message (bugs 1 and 2), check that util.c,
+util.h and the Makefile are consistent with the header that gen_unicode_tables.py
+generates, and then tell me the exact command to run the script and the name of the
+generated header. Do not change anything else.

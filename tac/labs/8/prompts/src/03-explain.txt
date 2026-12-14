@@ -1,0 +1,14 @@
+Thank you. For the documentation of this translation, write the file DESIGN.md in the
+current directory with:
+
+1. A table mapping every Python module, class and function of the original project to the
+   C file and function(s) that implement it.
+2. How the scanner reproduces longest_prefix and valid_separator, and how it matches
+   Python's str.isspace / isalpha / isdigit and repr().
+3. How epsilon and the end marker "$" are represented, and how the LL(1) table is stored.
+4. How the parse tree, the derivation and the father/sibling table are produced without
+   recursion, and the memory ownership rules (who allocates and frees what).
+5. Any behaviour of the Python program that you could not reproduce exactly, or any
+   assumption you made.
+
+Do not change the C code in this step.

@@ -1,0 +1,35 @@
+# Mini DSL, LL(1) form of lab1.txt (identifier, number, string are the PIF classes).
+# Changes: assignment starts with SET; words/ingredients/conditions are factorized.
+program -> statement_list
+statement_list -> statement statement_list | epsilon
+statement -> input_st | output_st | for_loop_st | if_st | def_st | cook_st | ass_st
+
+input_st -> INPUT ingredients
+output_st -> OUTPUT output_value
+output_value -> value | STRING
+value -> IDENTIFIER | NUMBER
+
+if_st -> IF conditions THEN statement_list else_pt END
+else_pt -> ELSE statement_list | epsilon
+conditions -> condition conditions_rest
+conditions_rest -> logical conditions | epsilon
+condition -> value comparator value
+logical -> AND | OR
+comparator -> == | != | > | < | >= | <=
+
+def_st -> DEF IDENTIFIER BEGIN statement_list END
+for_loop_st -> FOR IDENTIFIER IN IDENTIFIER statement_list END
+cook_st -> PUT put_value IN cookware ON heat_level FOR NUMBER MINUTES
+cookware -> PAN | POT | OVEN | TRAY
+heat_level -> LOW | MEDIUM | HIGH
+put_value -> ingredient
+
+ass_st -> SET IDENTIFIER = assign_value
+assign_value -> NUMBER | ingredients
+
+ingredients -> ingredient ingredients_rest
+ingredients_rest -> , ingredients | epsilon
+ingredient -> words amount
+amount -> NUMBER | epsilon
+words -> IDENTIFIER words_rest
+words_rest -> IDENTIFIER words_rest | epsilon

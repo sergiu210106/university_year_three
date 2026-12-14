@@ -1,0 +1,2 @@
+input flour
+SET output = 3

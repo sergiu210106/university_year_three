@@ -1,0 +1,2 @@
+program -> statement_list
+S a b

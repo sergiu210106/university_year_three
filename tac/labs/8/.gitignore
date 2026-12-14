@@ -1,0 +1,11 @@
+# build outputs
+*.o
+minidsl
+yacc/minidsl.tab.c
+yacc/minidsl.tab.h
+yacc/minidsl.output
+yacc/lex.yy.c
+# run outputs and large benchmark inputs
+output/
+bench_inputs/
+__pycache__/

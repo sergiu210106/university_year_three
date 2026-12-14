@@ -1,0 +1,2 @@
+IF a==b THEN OUTPUT a END
+IF a!=b AND c>=d OR e<=f THEN OUTPUT "x 1 y" END

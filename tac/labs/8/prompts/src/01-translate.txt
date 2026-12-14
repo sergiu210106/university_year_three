@@ -1,0 +1,56 @@
+You are translating a small Python project to C. The project is a syntactic analyzer for a
+recipe mini-DSL (university lab on compilers): a scanner built from finite automata, a
+Program Internal Form (PIF) and Symbol Table (ST) written to files, and a generic LL(1)
+parser that reads a context-free grammar from a text file, computes FIRST and FOLLOW,
+builds the LL(1) table, parses the PIF and prints the string of productions, the leftmost
+derivation and the parse tree as a father/sibling table.
+
+Translate it to C. Requirements:
+
+1. C11, standard library only, POSIX allowed for mkdir. It must compile with
+   gcc -std=c11 -Wall -Wextra -Wpedantic -Werror without warnings.
+2. Keep the design: the regular grammars and the context-free grammar are read from the
+   grammar files at runtime (nothing hard-coded from them), FIRST/FOLLOW are computed by
+   columns until two consecutive columns are equal, the LL(1) table detects conflicts,
+   the parser runs on configurations (alpha, beta, pi) with an explicit stack, and the
+   tokens given to the parser are read back from the written PIF.txt (like PIFReader).
+3. Command line (this replaces the hard-coded paths of main.py):
+       minidsl [program] [--out DIR] [--grammars DIR] [--productions-only]
+   - program defaults to inputs/lab2.txt
+   - DIR for --out defaults to "output" (create it if missing); PIF.txt and ST.txt go there
+     and the printed paths are os.path.join(DIR, "PIF.txt") etc., exactly as given
+   - --grammars defaults to "grammars"; it holds grammar.txt and minidsl_grammar.txt
+   - --productions-only: after the blank line print only
+     "ACCEPTED\n\nProductions: <numbers or ε>" or "REJECTED: <error>"
+     (no derivation and no tree). Everything else stays the same.
+   - if the program file cannot be read: print "error: cannot read <path>" to stderr, exit 2.
+   - otherwise exit 0 (also on lexical errors and REJECTED), like the Python program.
+4. The output on stdout and the contents of PIF.txt and ST.txt must be byte-for-byte
+   identical to what the Python program prints and writes, including the Romanian
+   messages, the UTF-8 "ε" and "=(n)=>", the table formatting of format_grid, and
+   Python's repr() quoting in the lexical error messages. The reference driver that defines
+   the expected output is tools/oracle.py, included below.
+5. No recursion whose depth grows with the input size: programs with millions of
+   statements and deeply nested blocks must work. Use dynamic arrays; free all memory
+   before exit (it will be checked with valgrind and AddressSanitizer).
+6. Write the code into the current directory as a few .c/.h files (for example by
+   module: grammar, first_follow, ll1_table, parser, tree, scanner, pif, main) plus a
+   Makefile whose default target builds ./minidsl. Do not create other directories.
+
+The Python sources follow.
+
+@include tools/oracle.py
+@include ../7/main.py
+@include ../7/lexer/scanner.py
+@include ../7/lexer/regular_grammar.py
+@include ../7/ll1/context_free_grammar.py
+@include ../7/ll1/first_follow.py
+@include ../7/ll1/ll1_table.py
+@include ../7/ll1/ll1_parser.py
+@include ../7/ll1/parse_tree.py
+@include ../7/ll1/derivation.py
+@include ../7/ll1/pifreader.py
+@include ../7/ll1/report.py
+@include ../7/ll1/text_table.py
+@include grammars/grammar.txt
+@include grammars/minidsl_grammar.txt

@@ -1,0 +1,7 @@
+date: 2026-12-14 13:16
+cpu: Intel(R) Core(TM) i7-1065G7 CPU @ 1.30GHz (8 threads)
+os: Linux-7.0.0-48-generic-x86_64-with-glibc2.43
+gcc: gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+bison: bison (GNU Bison) 3.8.2
+flex: flex 2.6.4
+python: 3.14.4

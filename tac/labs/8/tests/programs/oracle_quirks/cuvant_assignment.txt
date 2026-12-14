@@ -1,0 +1,2 @@
+SET CUVANT = 5
+OUTPUT x

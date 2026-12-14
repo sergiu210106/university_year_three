@@ -1,0 +1,2 @@
+OUTPUT "Room 101 is ready"
+OUTPUT 42

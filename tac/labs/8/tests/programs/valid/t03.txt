@@ -1,0 +1,1 @@
+IF a >= 1 AND b != 2 OR c < d THEN OUTPUT a END

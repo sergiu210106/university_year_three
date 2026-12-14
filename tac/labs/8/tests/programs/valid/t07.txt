@@ -1,0 +1,1 @@
+FOR object IN Ingredients PUT object IN PAN ON HIGH FOR 10 MINUTES END
