@@ -5,9 +5,9 @@ setting count
 {Security operations} 15
 {Multi-agent} 16
 {MCP / plugins / skills} 17
-{Multimodal} 30
+{Multimodal} 29
 {Web agents} 33
 {RAG} 37
-{Domain-specific} 51
-{General LLM apps} 104
+{Domain-specific} 49
+{General LLM apps} 88
 {Tool-using agents} 152
