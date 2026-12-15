@@ -3,10 +3,10 @@
 The review follows the guidelines of Kitchenham and Charters~\cite{kitchenham2007guidelines}. It has three phases: \emph{planning} (need for the review, research questions, protocol), \emph{conducting} (search, selection, quality assessment, data extraction, synthesis) and \emph{reporting}. The selection is reported in the style of a PRISMA flow diagram~\cite{page2021prisma}. All steps are scripted or recorded in CSV files, so that every number in this paper can be traced back to a record.
 
 \subsection{Protocol}
-Before any search was run, a review protocol was written. It fixes the research questions, the sources, the search string and how it is validated, the inclusion and exclusion criteria, the selection procedure, the quality checklist, the extraction form and the synthesis plan. The protocol is versioned, and every change made after the searches started is logged with its reason; one change was needed (Section~\ref{sec:validation}). The protocol and the data-extraction spreadsheet are submitted together with this report. The protocol defines \emph{what} will be done; the spreadsheet records \emph{what was found}, one row per full-text study, and is the source of every table in Section~\ref{sec:results}.
+Before any search was run, a review protocol was written. It fixes the research questions, the sources, the search string and how it is validated, the inclusion and exclusion criteria, the selection procedure, the quality checklist, the extraction form and the synthesis plan. The protocol is versioned, and every change made after the searches started is logged with its reason; there were three revisions: a term was added to the search string (v1.1, Section~\ref{sec:validation}), the injection channel was limited to the full-text coding because abstracts rarely name it (v1.2), and the role of the LLM assistant and the author's check of its work were specified (v1.3). The protocol and the data-extraction spreadsheet are submitted together with this report. The protocol defines \emph{what} will be done; the spreadsheet records \emph{what was found}, one row per full-text study, and is the source of every table in Section~\ref{sec:results}.
 
 \subsection{Sources}
-Four sources were searched (Table~\ref{tab:sources}). \textbf{arXiv} is included because most work on IPI appears there first, and much of it only there; excluding preprints would miss most of the field. \textbf{OpenAlex}~\cite{priem2022openalex} indexes peer-reviewed journals and proceedings from all major publishers, including Springer, Elsevier, USENIX, the ACL Anthology, IEEE and ACM. It was restricted to sources of type journal or conference, and it stands in for SpringerLink, ScienceDirect and Scopus, which offer no open search interface. \textbf{IEEE Xplore} and the \textbf{ACM Digital Library} were searched through their web interfaces and the results exported. arXiv and OpenAlex were queried by a script (\texttt{search.py}) that stores the raw results unchanged and logs the date, the exact query and the number of hits.
+Four sources were searched (Table~\ref{tab:sources}).\SearchPending{} \textbf{arXiv} is included because most work on IPI appears there first, and much of it only there; excluding preprints would miss most of the field. \textbf{OpenAlex}~\cite{priem2022openalex} indexes peer-reviewed journals and proceedings from all major publishers, including Springer, Elsevier, USENIX, the ACL Anthology, IEEE and ACM. It was restricted to sources of type journal or conference, and it stands in for SpringerLink, ScienceDirect and Scopus, which offer no open search interface. \textbf{IEEE Xplore} and the \textbf{ACM Digital Library} were searched through their web interfaces and the results exported. arXiv and OpenAlex were queried by a script (\texttt{search.py}) that stores the raw results unchanged and logs the date, the exact query and the number of hits.
 
 \begin{table}[t]
 \centering
@@ -16,10 +16,10 @@ Four sources were searched (Table~\ref{tab:sources}). \textbf{arXiv} is included
 \toprule
 Source & How searched & Records \\
 \midrule
-arXiv & API, scripted (2026-12-13) & \NSrcArxiv \\
-OpenAlex & API, scripted (2026-12-13) & \NSrcOpenalex \\
-IEEE Xplore & Command Search, exported & \NSrcIeee \\
-ACM Digital Library & Advanced Search, exported & \NSrcAcm \\
+arXiv & API, scripted (\DSrcArxiv) & \NSrcArxiv \\
+OpenAlex & API, scripted (\DSrcOpenalex) & \NSrcOpenalex \\
+IEEE Xplore & Command Search, exported (\DSrcIeee) & \NSrcIeee \\
+ACM Digital Library & Advanced Search, exported (\DSrcAcm) & \NSrcAcm \\
 \midrule
 Total ($N_1$) & & \NOne \\
 \bottomrule
@@ -34,7 +34,7 @@ TITLE("prompt injection") AND ABSTRACT(indirect OR agent OR agents OR agentic OR
 The start year is 2022, before the first IPI paper~\cite{S0006}. The string was translated into each source's syntax (field prefixes \texttt{ti:}/\texttt{abs:} for arXiv, \texttt{title.search}/\texttt{abstract.search} filters for OpenAlex, \texttt{"Document Title"}/\texttt{"Abstract"} for IEEE Xplore and \texttt{Title}/\texttt{Abstract} for the ACM DL). All four forms are given in the protocol.
 
 \subsection{Search validation}\label{sec:validation}
-The recall of the string was checked against a \emph{quasi-gold standard}~\cite{zhang2011qgs}: a set of ten known in-scope studies collected for the author's thesis before the review began. They include the first IPI paper~\cite{S0006}, the two existing studies of injection through logs~\cite{S0436,S0388}, four defenses~\cite{S0150,S0144,S0116,S0081}, an attention-based detector~\cite{S0114} and two benchmarks~\cite{S0024,S0010}. The known studies are only used to measure the search; none was added by hand. The first version of the string retrieved 9 of the 10. The miss was ASTRA~\cite{S0114}, whose abstract describes the indirect setting as separating ``instructions and data'' and uses no other term of the second concept. The term \texttt{data} was added to the second concept (protocol v1.1), raising the arXiv results from 342 to \NSrcArxiv{} records. With the revised string all ten known studies are retrieved. The results of the first version are archived.
+The recall of the string was checked against a \emph{quasi-gold standard}~\cite{zhang2011qgs}: a set of ten known in-scope studies collected for the author's thesis before the review began. They include the first IPI paper~\cite{S0006}, the two existing studies of injection through logs~\cite{S0436,S0388}, four defenses~\cite{S0150,S0144,S0116,S0081}, an attention-based attack on fine-tuned defenses~\cite{S0114} and two benchmarks~\cite{S0024,S0010}. The known studies are only used to measure the search; none was added by hand. The first version of the string retrieved 9 of the 10. The miss was ASTRA~\cite{S0114}, whose abstract describes the indirect setting as separating ``instructions and data'' and uses no other term of the second concept. The term \texttt{data} was added to the second concept (protocol v1.1), raising the arXiv results from 342 to \NSrcArxiv{} records. With the revised string all ten known studies are retrieved. The results of the first version are archived.
 
 \subsection{Selection criteria}
 Table~\ref{tab:criteria} lists the criteria. A study is included if it meets all inclusion criteria and no exclusion criterion. The central criterion, IC1, admits any study in which the injected text reaches the model through data the application processes, including the general instruction/data separation setting. Studies of direct injection or jailbreaking by the user (EC1) and of attacks that modify weights or training data (EC5) are out of scope.
@@ -72,7 +72,7 @@ Selection followed five steps; Fig.~\ref{fig:prisma} shows the number of studies
   \item \emph{Final inclusion}: the full-text studies that pass are included, $N_5=\NFive$.
 \end{enumerate}
 
-Screening was done by a single reviewer with the help of an LLM assistant, which proposed a decision and a reason for each record from its title and abstract. The author checked every proposed decision against the criteria and resolved the borderline ones. This is discussed as a threat to validity in Section~\ref{sec:threats}.
+Screening was done with an LLM assistant, which proposed a decision and a criterion for each record from its title and abstract. Not every proposal was checked by a human. \VerScreening{} The consequences are discussed in Section~\ref{sec:threats}.
 
 \begin{figure}[t]
 \centering
@@ -88,7 +88,7 @@ Screening was done by a single reviewer with the help of an LLM assistant, which
 \node[box, below=of el] (ft) {Full text assessed\\($N_4$ = \NFour)};
 \node[box, below=of ft, fill=peer!15] (inc) {Studies included\\($N_5$ = \NFive)};
 \node[side, right=0.35cm of id] (dup) {Duplicates removed: \NDup};
-\node[side, right=0.35cm of scr] (ex) {Excluded: \NExclTA\\ \scriptsize EC1 \NExECOne, EC2 \NExECTwo, EC3 \NExECThree, EC4 \NExECFour,\\ \scriptsize EC5 \NExECFive, EC6 \NExECSix, IC1 \NExICOne, IC4 \NExICFour};
+\node[side, right=0.35cm of scr] (ex) {Excluded: \NExclTA\\ \scriptsize \ExclList};
 \node[side, right=0.35cm of el] (ns) {Not sampled: \NNotSampled\\ \scriptsize coded on title/abstract; used for RQ1 and trends};
 \node[side, right=0.35cm of ft] (fx) {Excluded on full text: \NFtExcl\\ \scriptsize IC2 (no quantitative results)};
 \draw[arr] (id) -- (scr); \draw[arr] (scr) -- (el); \draw[arr] (el) -- (ft); \draw[arr] (ft) -- (inc);
@@ -125,7 +125,7 @@ QA7 & Are limitations or threats to validity discussed? \\
 \end{table}
 
 \subsection{Data extraction}
-Data were extracted into a spreadsheet with one row per full-text study. The fields are grouped as follows:
+Data were extracted into a spreadsheet with one row per full-text study. The LLM assistant filled in the form and proposed the quality scores from the full text of each paper. \VerExtraction{} The fields are grouped as follows:
 \begin{itemize}
   \item \emph{bibliographic}: title, authors, year, venue, venue type, citations;
   \item \emph{classification}: contribution, setting, injection channel;
