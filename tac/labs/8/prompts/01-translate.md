@@ -1,8 +1,12 @@
 # Prompt 01-translate
 
-Sent with `claude -p` (2.1.346 (Claude Code)), 2026-12-14T10:33:27+02:00.
+Sent with `claude -p` (2.1.346 (Claude Code)), 2026-12-14T09:58:48+02:00.
 Session: `2277d659-cc64-4ea1-b96a-cd8d3d674726`
-Model: claude-opus-5-5; turns: 35; duration: 2078 s; cost: $6.64
+Model: claude-opus-5-5; turns: 35; duration: 2078 s; cost: this prompt $6.64; session so far $6.64
+
+Note: at 10:16:36, before any file was written, the model hit its limit of 128,000 output
+tokens per response. Claude Code resumed it automatically with its own message ("Output token
+limit hit. Resume directly…"); we sent nothing in between.
 
 ## Prompt (as sent; included files shown by name)
 

@@ -27,7 +27,7 @@ Environment (`results/environment.txt`): Intel Core i7-1065G7 (8 threads), Linux
 
 ## R1: Translating the parser to C with GenAI
 
-**Tool.** Claude Code 2.1.346 in non-interactive mode (`claude -p`), model `claude-opus-5-5`. The prompts were sent by `tools/ask.sh`, which:
+**Tool.** Claude Code 2.1.346 (2.1.347 for prompt 04) in non-interactive mode (`claude -p`), model `claude-opus-5-5`. The prompts were sent by `tools/ask.sh`, which:
 - pastes the Python sources into the prompt (`@include` lines), so the prompt shows exactly what the model saw
 - runs the model in `genai/` with permission to write files there and nothing else: **no shell**, so it could not compile or test its code; **no reads outside `genai/`**, so it could not see our tests, this plan or the bison version
 - continues the same conversation for every later prompt (`--resume`)
@@ -39,12 +39,13 @@ The C code in `genai/` was not edited by hand. Every change came from a prompt b
 
 | # | Prompt (full text in `prompts/src/`, reply in `prompts/`) | Result |
 |---|---|---|
-| 01 | **translate**: the task, the constraints, and the sources pasted inline (`tools/oracle.py`, `7/main.py`, `7/lexer/*.py`, `7/ll1/*.py`, both grammar files). The constraints:<br>• C11, standard library only, clean with `-Wall -Wextra -Wpedantic -Werror`<br>• keep the design: grammars read at runtime, FIRST/FOLLOW by columns, conflict detection, explicit stack, tokens read back from `PIF.txt`<br>• the command line above<br>• byte-identical output, including the Romanian messages, `ε` and Python's `repr()`<br>• no recursion that grows with the input, all memory freed<br>• one `.c`/`.h` pair per module plus a Makefile | 19 C files + Makefile (2,920 lines of code; 2,866 after prompt 02), 35 turns, 35 min. It said clearly that the code was not compiled. |
-| 02 | **fix-unicode**: our test results, then bugs B1 and B2 (below) with failing inputs and expected vs actual output. The fix must not depend on the C library or the locale, and must come from a Python script that generates C tables, since the model cannot run Python. | Wrote `gen_unicode_tables.py` and changed `util.c` and the Makefile. **Interrupted** by an account usage limit after 9 turns. |
+| 01 | **translate**: the task, the constraints, and the sources pasted inline (`tools/oracle.py`, `7/main.py`, `7/lexer/*.py`, `7/ll1/*.py`, both grammar files). The constraints:<br>• C11, standard library only, clean with `-Wall -Wextra -Wpedantic -Werror`<br>• keep the design: grammars read at runtime, FIRST/FOLLOW by columns, conflict detection, explicit stack, tokens read back from `PIF.txt`<br>• the command line above<br>• byte-identical output, including the Romanian messages, `ε` and Python's `repr()`<br>• no recursion that grows with the input, all memory freed<br>• one `.c`/`.h` pair per module plus a Makefile | 19 C files + Makefile (2,920 lines of code; 2,866 after prompt 02), 35 turns, 35 min. It said clearly that the code was not compiled. Before writing any file it hit the limit of 128,000 output tokens per response; Claude Code resumed it automatically with its own "resume directly" message, not a prompt of ours. |
+| 02 | **fix-unicode**: our test results, then bugs B1 and B2 (below) with failing inputs and expected vs actual output. The fix must not depend on the C library or the locale, and must come from a Python script that generates C tables, since the model cannot run Python. | Wrote `gen_unicode_tables.py` and changed `util.c` and the Makefile. **Interrupted** by an account usage limit after 9 turns, when all the edits had already been applied: only the final reply was lost. |
 | 02b | **continue**: "your previous turn was cut off, finish the fix, check consistency, tell me how to run the script" | The fix was already complete; it checked the files and gave the command `python3 gen_unicode_tables.py unicode_tables.h`. |
 | 03 | **explain**: write `DESIGN.md`: the Python→C mapping, the scanner, ε/`$` and table representation, no-recursion design, memory ownership, and what could not be reproduced. No code changes. | `genai/DESIGN.md` (509 lines). The C files were not changed (checked with checksums). |
+| 04 | **fix-unicode-rerun**: the text of prompt 02 sent again the next day, in the same session, because 02 had lost its reply to the usage limit | It recognised the repeated report, checked `util.c`, the Makefile and our example code points against `unicode_tables.h`, and answered that both bugs were already fixed. It changed nothing (checked with checksums). |
 
-The session cost was about $9.30. Before prompt 01 succeeded there were two runs we stopped and that are not part of the sequence:
+The session cost was about $11.20. Before prompt 01 succeeded there were two runs we stopped and that are not part of the sequence:
 1. The first hung, because `claude -p` waited for input on stdin; `ask.sh` now closes stdin.
 2. The second could read the whole repository, and it started reading `plan.md` and our test programs. Seeing the tests would have biased R2, so we stopped it and restricted reads to `genai/`.
 
@@ -175,7 +176,7 @@ Run time on generated programs (`tools/gen.py --seed 2026`; `--productions-only`
   - it builds the grammar, FIRST/FOLLOW and the table at startup
   - it writes `PIF.txt` and **parses it back**
   - its scanner simulates NFAs over decoded code points instead of running a precompiled byte DFA.
-- yacc uses 15–30% more memory, because it keeps a node for every reduction (needed to rebuild the leftmost order). genai with `--productions-only` builds no tree.
+- yacc uses about 10–30% more memory, because it keeps a node for every reduction (needed to rebuild the leftmost order). genai with `--productions-only` builds no tree.
 - Python's memory is linear too, just large: 24 MB → 100 MB → 850 MB → 8.1 GB, about 10 times for each 10 times more input, or roughly 8 KB per statement. Its time grows about 13 times per step, a little worse than linear. Lab 7's quadratic parts do not run here: `source.count` is only called for lexical errors, and with `--productions-only` no derivation is built.
 - With the full output (derivation + tree), both C versions are limited by the size of the derivation, which is quadratic in the program size for all three.
 

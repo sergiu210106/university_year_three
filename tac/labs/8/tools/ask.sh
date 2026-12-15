@@ -55,17 +55,27 @@ data = json.load(open(sys.argv[1]))
 open(sys.argv[2], "w").write(data["session_id"] + "\n")
 EOF
 
+# When the prompt was sent: the raw reply is written when the run ends, duration_ms after the
+# start. (The current time would be wrong with LOG_ONLY=1.)
+sent_time() {
+  python3 - "$RAW" <<'EOF'
+import datetime, json, os, sys
+start = os.path.getmtime(sys.argv[1]) - json.load(open(sys.argv[1])).get("duration_ms", 0) / 1000
+print(datetime.datetime.fromtimestamp(start).astimezone().isoformat(timespec="seconds"))
+EOF
+}
+
 {
   echo "# Prompt $NAME"
   echo
-  echo "Sent with \`claude -p\` ($(claude --version)), $(date -Iseconds)."
+  echo "Sent with \`claude -p\` ($(claude --version)), $(sent_time)."
   echo "Session: \`$(cat "$LAB/prompts/session.id")\`"
   python3 - "$RAW" <<'EOF'
 import json, sys
 d = json.load(open(sys.argv[1]))
 models = ", ".join(d.get("modelUsage", {}).keys()) or "unknown"
 print(f"Model: {models}; turns: {d.get('num_turns')}; "
-      f"duration: {d.get('duration_ms', 0) / 1000:.0f} s; cost: ${d.get('total_cost_usd', 0):.2f}")
+      f"duration: {d.get('duration_ms', 0) / 1000:.0f} s; session cost so far: ${d.get('total_cost_usd', 0):.2f}")
 if d.get("is_error"):
     print()
     print("**The run ended with an error (see the reply); the files in genai/ may be partly edited.**")

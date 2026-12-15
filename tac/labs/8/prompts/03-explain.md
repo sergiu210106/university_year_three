@@ -1,8 +1,8 @@
 # Prompt 03-explain
 
-Sent with `claude -p` (2.1.346 (Claude Code)), 2026-12-14T12:48:43+02:00.
+Sent with `claude -p` (2.1.346 (Claude Code)), 2026-12-14T12:46:31+02:00.
 Session: `2277d659-cc64-4ea1-b96a-cd8d3d674726`
-Model: claude-opus-5-5; turns: 2; duration: 132 s; cost: $9.29
+Model: claude-opus-5-5; turns: 2; duration: 132 s; cost: this prompt $0.58; session so far $9.29
 
 ## Prompt (as sent; included files shown by name)
 

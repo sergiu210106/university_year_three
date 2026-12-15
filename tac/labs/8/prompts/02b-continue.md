@@ -1,8 +1,8 @@
 # Prompt 02b-continue
 
-Sent with `claude -p` (2.1.346 (Claude Code)), 2026-12-14T12:41:51+02:00.
+Sent with `claude -p` (2.1.346 (Claude Code)), 2026-12-14T12:41:29+02:00.
 Session: `2277d659-cc64-4ea1-b96a-cd8d3d674726`
-Model: claude-opus-5-5; turns: 5; duration: 22 s; cost: $8.71
+Model: claude-opus-5-5; turns: 5; duration: 22 s; cost: this prompt $1.56; session so far $8.71
 
 ## Prompt (as sent; included files shown by name)
 

@@ -10,7 +10,7 @@ tools/oracle.py   Lab 7 (Python, imported unchanged) with a command line: the re
 genai/            C written by Claude Code (claude -p) from the prompts in prompts/
 yacc/             the same scanner and grammar with flex + bison (minidsl.l, minidsl.y, support.c)
 prompts/          every prompt sent to the GenAI and its full reply (src/ = prompt texts)
-tests/programs/   corpus: valid/, invalid_syntax/, invalid_lexical/
+tests/programs/   corpus: valid/, invalid_syntax/, invalid_lexical/, unicode/, oracle_quirks/
 tools/            ask.sh (send a prompt), compare.sh (differential test), gen.py (program
                   generator), fuzz.py (differential fuzzing), grammar_cases.sh (bad grammar
                   files), unicode_sweep.py (every code point), bench.py (R3 measurements)

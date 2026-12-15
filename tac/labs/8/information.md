@@ -142,7 +142,7 @@ minidsl.y ──bison─► minidsl.tab.c (LALR(1) tables) ◄── same tokens
 | `raw/NN-name.json` | raw JSON output of `claude -p` |
 | `session.id` | the conversation id (all prompts are one session, via `--resume`) |
 
-The sequence: `01-translate` → `02-fix-unicode` (bugs B1, B2) → `02b-continue` (02 was cut off by a usage limit) → `03-explain` (wrote `DESIGN.md`).
+The sequence: `01-translate` → `02-fix-unicode` (bugs B1, B2) → `02b-continue` (02 was cut off by a usage limit after its last edit: only the reply was lost, 02b changed nothing) → `03-explain` (wrote `DESIGN.md`) → `04-fix-unicode-rerun` (02 sent again to get the lost reply: already fixed, nothing changed).
 
 ### `tools/`
 
@@ -245,7 +245,7 @@ Every list in the grammar is **right-recursive** (`statement_list → statement 
 | Python (Lab 7) on the same input | 338 s, 8.1 GB | |
 
 - yacc is **1.4–1.6× faster**: genai builds the grammar and the LL(1) table at startup, writes the PIF and **parses it back**, and simulates NFAs on code points; yacc uses precompiled tables and keeps tokens in memory.
-- yacc uses 15–30% **more memory**: it keeps a tree node per reduction to rebuild the leftmost order.
+- yacc uses about 10–30% **more memory**: it keeps a tree node per reduction to rebuild the leftmost order.
 - Both C versions are **20–32× faster than Python** and scale linearly.
 - genai is **more general**: it reads any LL(1) grammar at runtime (`tests/grammars/tiny_lang`); yacc's grammar is compiled in.
 

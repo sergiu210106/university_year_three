@@ -1,10 +1,14 @@
 # Prompt 02-fix-unicode
 
-Sent with `claude -p` (2.1.346 (Claude Code)), 2026-12-14T12:41:23+02:00.
+Sent with `claude -p` (2.1.346 (Claude Code)), 2026-12-14T10:50:36+02:00.
 Session: `2277d659-cc64-4ea1-b96a-cd8d3d674726`
-Model: claude-opus-5-5; turns: 9; duration: 73 s; cost: $7.15
+Model: claude-opus-5-5; turns: 9; duration: 73 s; cost: this prompt $0.51; session so far $7.15
 
 **The run ended with an error (see the reply); the files in genai/ may be partly edited.**
+
+Note (checked afterwards): the account's usage limit hit at 10:51:48, after the last edit had
+been applied. Only the final reply was lost, and the fix in genai/ was complete. See
+`02b-continue.md`, which made no further edits.
 
 ## Prompt (as sent; included files shown by name)
 
