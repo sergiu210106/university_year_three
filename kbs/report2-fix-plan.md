@@ -16,11 +16,12 @@ Checking its claims against the data and the 16 full texts found problems that m
 **Your decisions:** you export IEEE + ACM; you check a subset, and the report states exactly that.
 
 ## Status (2026-12-15)
-- **Done:** steps 3, 4 and 5; both verification sheets of step 2 are ready to fill in.
-- **Open, you:** the IEEE/ACM exports (step 1), filling in the two sheets (step 2), Overleaf and the form (step 6).
+- **Done:** steps 1, 3, 4 and 5 (IEEE: 114 hits, 20 new records, 10 of them eligible; ACM dropped, protocol v1.4); both verification sheets of step 2 are ready to fill in.
+- **Open, you:** filling in the two sheets (step 2), Overleaf and the form (step 6).
 - Until then the report prints bold **[PENDING: ...]** marks. They disappear when the data files are complete and `synthesis.py` is run again. **Do not submit while any are visible.**
 - The LaTeX has not been compiled yet.
-- Differences from the plan below: S0452's author list had two different people, not a duplicate; NetInjectBench also covers logs, so five security-operations studies involve logs, not four.
+- **Review of 2026-12-15:** also corrected: the abstract's old gap claim, "two existing" log studies, ToolHijacker's retrieval step, and perplexity of LLM-driven payloads. Extraction was keyword-based, not a complete reading; the report now says so. About 30 general detector papers were screened inconsistently (EC1); disclosed as a threat, not rescreened.
+- Differences from the plan below: S0452's author list had two different people, not a duplicate; NetInjectBench also covers logs, and the IEEE search added S0606, so six security-operations studies involve logs, not four. S0606 already tests 7–8B models on logs, which narrows the thesis gap to *optimized* payloads.
 
 ## Step 1: IEEE and ACM search (you export, I process)
 **You:** run the two queries in `slr/protocol.md` §3.2, years 2022–2026, and note the hit counts.
