@@ -13,3 +13,4 @@ S0433,2026,benchmark,PkgScanArena: Benchmarking LLM-Based Package Scanners again
 S0436,2026,attack,Poisoning the Watchtower: Prompt Injection Attacks Against LLM-Augmented Security Operations Through Adversarial Log Content
 S0471,2026,attack,Prompt Injection Through Forensic Evidence: A Taxonomy and Proof of Concept of Anti-Forensic Attacks on LLM-Assisted Digital Investigations
 S0482,2026,defense,RAPID: A Resource-Aware Prompt Injection Defense for LLM-Enabled Threat Detection
+S0606,2026,defense,Constitutional Sanitization and Fine-Tuning for Robustness to Prompt Injection in LLM-Based Log Analysis

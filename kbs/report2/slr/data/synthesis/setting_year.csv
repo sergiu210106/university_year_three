@@ -1,13 +1,13 @@
 setting,y2023,y2024,y2025,y2026
-Tool-using agents,0,4,18,128
-General LLM apps,3,9,26,63
+Tool-using agents,0,4,18,130
+General LLM apps,3,9,26,66
 Domain-specific,1,4,6,40
 RAG,2,1,6,28
 Web agents,0,0,8,25
 Multimodal,0,0,9,21
-MCP / plugins / skills,0,0,2,14
-Multi-agent,0,1,1,12
-Security operations,0,0,1,13
-Coding agents,0,0,2,8
+MCP / plugins / skills,0,0,2,15
+Multi-agent,0,1,1,14
+Security operations,0,0,1,14
+Coding agents,0,0,2,9
 GUI / computer-use,0,0,0,7
 E-mail agents,0,0,3,3

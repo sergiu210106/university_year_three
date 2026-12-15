@@ -8,8 +8,8 @@ and prints a summary.
 
 Usage:  python3 scripts/synthesis.py
 
-Steps that still need the author (IEEE/ACM exports, verification of the subset) appear in the
-report as a bold [PENDING: ...] mark until their data files are complete.
+The author's verification of the subset appears in the report as a bold [PENDING: ...] mark until
+its data files are complete.
 """
 import collections
 import csv
@@ -112,7 +112,7 @@ def main():
                 ["Code/data released", sum(1 for e in ext if float(e["QA5"]) == 1)]]
     write("practice", ["item", "count"], practice)
 
-    # numbers used in the text, as LaTeX macros (re-run after adding IEEE/ACM results)
+    # numbers used in the text, as LaTeX macros 
     src = {r["description"].split(": ")[1]: r["count"] for r in read("selection_counts.csv")
            if r["description"].startswith("initial search: ") and "total" not in r["description"]}
     pr = sum(1 for r in elig if r["venue_type"] in ("journal", "conference"))
@@ -120,8 +120,8 @@ def main():
               "NExclTA": len(screening) - len(elig), "NDup": int(n["N1"]) - int(n["N2"]),
               "NNotSampled": n["N3"] - n["N4"], "NFtExcl": len(ft_excl), "NPeer": pr, "NPre": len(elig) - pr, "NSecOps": len(secops),
               "QAmean": round(sum(float(e["QA_total"]) for e in ext) / len(ext), 1)}
-    for k in ("arxiv", "openalex", "ieee", "acm"):  # IEEE/ACM are exported by hand
-        macros[f"NSrc{k.capitalize()}"] = src.get(k, "\\textit{pending}")
+    for k in ("arxiv", "openalex", "ieee"):
+        macros[f"NSrc{k.capitalize()}"] = src[k]
     macros.update({f"NCon{k.capitalize()}": v for k, v in contrib.items()})
     macros.update({f"NYear{chr(65 + i)}": sum(by_year[y]) for i, y in enumerate(sorted(by_year))})
     macros.update({f"NSet{k.replace('-', '').capitalize()}": v for k, v in setting.items()})
@@ -141,13 +141,10 @@ def main():
     macros.update({"QAm" + w: f"{m:.2f}" for w, m in
                    zip(["One", "Two", "Three", "Four", "Five", "Six", "Seven"], qa_mean)})
 
-    # search dates per source and the notice shown while a source is missing
+    # search dates per source
     log = {r["source"]: r["timestamp"][:10] for r in read("search_log.csv")}
-    for k in ("arxiv", "openalex", "ieee", "acm"):
-        macros[f"DSrc{k.capitalize()}"] = log.get(k, "\\textit{pending}")
-    missing = [v for k, v in (("ieee", "IEEE Xplore"), ("acm", "ACM Digital Library"))
-               if k not in src or k not in log]
-    macros["SearchPending"] = ("\\textbf{[PENDING: " + " and ".join(missing) + " not searched yet]}") if missing else ""
+    for k in ("arxiv", "openalex", "ieee"):
+        macros[f"DSrc{k.capitalize()}"] = log[k]
     macros.update(verification.macros())
     words = dict(zip("123456", ["One", "Two", "Three", "Four", "Five", "Six"]))
     macros.update({"NEx" + k[:2] + words[k[2]]: v for k, v in sorted(excl.items())})  # no digits in macros

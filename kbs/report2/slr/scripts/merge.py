@@ -3,7 +3,6 @@ remove duplicates.
 
 Inputs  (data/raw/):  arxiv.csv, openalex.csv  (from search.py)
                       ieee.csv   (IEEE Xplore "Export > CSV", optional)
-                      acm.bib    (ACM DL "Export Citations > BibTeX", optional)
 Outputs (data/):      merged.csv      one row per unique study, with every source it came from
                       selection_counts.csv  N1 per source, N2 after deduplication
 
@@ -43,6 +42,10 @@ def read_csv(name):
     return list(csv.DictReader(p.open(encoding="utf-8-sig"))) if p.exists() else None
 
 
+IEEE_TYPE = {"IEEE Journals": "journal", "IEEE Magazines": "journal", "IEEE Early Access Articles": "journal",
+             "Wiley AI eBook Chapters": "book chapter"}
+
+
 def load_ieee():
     rows = read_csv("ieee.csv")
     if rows is None:
@@ -53,39 +56,10 @@ def load_ieee():
             "source": "ieee", "title": r.get("Document Title", ""),
             "authors": r.get("Authors", "").replace(";", "; "),
             "year": r.get("Publication Year", ""), "venue": r.get("Publication Title", ""),
-            "venue_type": "journal" if "journal" in r.get("Document Identifier", "").lower()
-            else "conference",
+            "venue_type": IEEE_TYPE.get(r.get("Document Identifier", ""), "conference"),
             "doi": r.get("DOI", "").lower(), "arxiv_id": "", "abstract": r.get("Abstract", ""),
             "cited_by_count": r.get("Article Citation Count", ""),
             "url": r.get("PDF Link", "")})
-    return out
-
-
-def load_acm():
-    p = RAW / "acm.bib"
-    if not p.exists():
-        return None
-    text = p.read_text(encoding="utf-8")
-    out = []
-    for entry in re.split(r"\n(?=@)", text):
-        m = re.match(r"@(\w+)\{", entry.strip())
-        if not m:
-            continue
-
-        def field(name):
-            f = re.search(rf"\b{name}\s*=\s*\{{((?:[^{{}}]|\{{[^{{}}]*\}})*)\}}", entry,
-                          re.I | re.S)
-            return re.sub(r"[{}]", "", re.sub(r"\s+", " ", f.group(1))).strip() if f else ""
-
-        kind = m.group(1).lower()
-        out.append({
-            "source": "acm", "title": field("title"),
-            "authors": field("author").replace(" and ", "; "),
-            "year": field("year"),
-            "venue": field("booktitle") or field("journal"),
-            "venue_type": "journal" if kind == "article" else "conference",
-            "doi": field("doi").lower(), "arxiv_id": "", "abstract": field("abstract"),
-            "cited_by_count": "", "url": field("url")})
     return out
 
 
@@ -95,13 +69,12 @@ def main():
         rows = read_csv(f"{name}.csv")
         if rows is not None:
             sources[name] = rows
-    for name, loader in (("ieee", load_ieee), ("acm", load_acm)):
-        rows = loader()
-        if rows is not None:
-            sources[name] = rows
+    rows = load_ieee()
+    if rows is not None:
+        sources["ieee"] = rows
 
     merged, by_key = [], {}
-    order = ["openalex", "ieee", "acm", "arxiv"]  # published metadata first
+    order = ["openalex", "ieee", "arxiv"]  # published metadata first
     for name in order:
         for r in sources.get(name, []):
             keys = study_keys(r)

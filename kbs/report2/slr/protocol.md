@@ -2,7 +2,7 @@
 
 **Author:** Sergiu-Florian Tuduce, Babeș-Bolyai University
 **Course:** Knowledge-Based Systems, Theoretical Report 2 (SLR)
-**Protocol version:** 1.3, 2026-12-15 (v1.0 defined before the searches were run; changes in §9)
+**Protocol version:** 1.4, 2026-12-15 (v1.0 defined before the searches were run; changes in §9)
 **Guideline followed:** Kitchenham & Charters, *Guidelines for performing Systematic Literature Reviews in Software Engineering*, v2.3, EBSE-2007-01
 
 ---
@@ -42,9 +42,8 @@ The review also serves as the related-work basis of the author's bachelor's thes
 | **arXiv** | preprints (most of this field) | arXiv API, scripted (`scripts/search.py`) |
 | **OpenAlex** | peer-reviewed journal and conference papers across publishers, including Springer (LNCS), Elsevier/ScienceDirect, USENIX, ACL Anthology, IEEE and ACM | OpenAlex API, scripted, restricted to sources of type *journal* or *conference* |
 | **IEEE Xplore** | IEEE journals and conferences | web interface, manual; results exported to CSV |
-| **ACM Digital Library** | ACM journals and conferences (e.g. CCS, AISec) | web interface, manual; results exported to CSV |
 
-SpringerLink, ScienceDirect and Scopus are **not queried directly** (no open API). They are covered through OpenAlex, which indexes their journals and proceedings. This is reported as a threat to validity.
+SpringerLink, ScienceDirect and Scopus are **not queried directly** (no open API), and neither is the ACM Digital Library (its advanced search was not available to the author without a paid plan; see §9, v1.4). They are covered through OpenAlex, which indexes their journals and proceedings. This is reported as a threat to validity.
 
 ### 3.2 Search string
 Built from two concept groups: OR within a group, AND between groups. Concept 1 is matched in the **title**, so that prompt injection is the paper's main subject. Concept 2 is matched in the **abstract**, so that the injection reaches the model through data the application processes (the *indirect* setting).
@@ -65,8 +64,6 @@ Per-source syntax:
 - **OpenAlex:** `filter=title.search:"prompt injection",abstract.search:<concept 2 joined by OR>,from_publication_date:2022-01-01,primary_location.source.type:journal|conference`
 - **IEEE Xplore** (Advanced Search → Command Search):
   `("Document Title":"prompt injection") AND ("Abstract":indirect OR "Abstract":agent OR "Abstract":agents OR "Abstract":agentic OR "Abstract":"LLM-integrated" OR "Abstract":retrieval OR "Abstract":tool OR "Abstract":tools OR "Abstract":external OR "Abstract":"third-party" OR "Abstract":email OR "Abstract":web OR "Abstract":data)`, with years 2022–2026
-- **ACM DL** (Advanced Search → Search Within → edit query):
-  `Title:("prompt injection") AND Abstract:(indirect OR agent OR agents OR agentic OR "LLM-integrated" OR retrieval OR tool OR tools OR external OR "third-party" OR email OR web OR data)`, with publication date 2022–2026
 
 ### 3.3 Search validation (quasi-gold standard)
 A set of known, in-scope studies, collected before the review for the author's thesis, is used to **check the recall of the string**, as Kitchenham recommends. They are **never added by hand**. If the string misses an in-scope one, the string is revised and the revision is recorded in §9.
@@ -140,7 +137,7 @@ Each full-text study is scored on the checklist below: yes = 1, partly = 0.5, no
 
 The data are recorded in the spreadsheet `extraction.xlsx`, one row per full-text study. The form is piloted on 2 studies before the rest are extracted.
 
-The LLM assistant fills in the form and proposes the quality scores from the full text. The author checks the key claims used in the report, and the quality scores of every study, against the PDFs (`data/verification_extraction.csv`, which gives the supporting quote and page).
+The LLM assistant fills in the form and proposes the quality scores, working from the abstract, the opening and the passages of the full text located by keyword (`scripts/facts.sh`, `scripts/sections.py`), not from a complete reading. The author checks the key claims used in the report, and the quality scores of every study, against the PDFs (`data/verification_extraction.csv`, which gives the supporting quote and page).
 
 | Group | Fields |
 |---|---|
@@ -172,7 +169,7 @@ For every record in the **eligible set (N₃)**, a shorter title/abstract-level 
 
 ## 8. Threats to validity of the review (anticipated)
 
-- **Search coverage:** Concept 1 is restricted to titles; Scopus, SpringerLink and ScienceDirect are queried only through OpenAlex; OpenAlex records without abstracts cannot match Concept 2. The quasi-gold-standard check (§3.3) measures the impact.
+- **Search coverage:** Concept 1 is restricted to titles; Scopus, SpringerLink, ScienceDirect and the ACM Digital Library are covered only through OpenAlex; OpenAlex records without abstracts cannot match Concept 2. The quasi-gold-standard check (§3.3) measures the impact.
 - **Preprints:** most studies are not peer-reviewed, which QA6 records.
 - **Selection and extraction:** proposed by an LLM assistant and checked by a single author on a subset only (§4.3, §6); mitigated by recording every decision with its criterion, by reporting the agreement rate, and by an inclusive "when in doubt, include" rule.
 - **Sample:** only 15 full-text studies (course scope); mitigated by a fixed stratified selection rule and by answering RQ1 over the whole eligible set. The ranking depends on the publication date used; `data/sample_sensitivity.csv` shows which studies would change if age were counted from the first arXiv posting.
@@ -187,3 +184,4 @@ For every record in the **eligible set (N₃)**, a shorter title/abstract-level 
 | 2026-12-13 | v1.2: the injection channel is coded only for full-text studies, not at title/abstract level | Abstracts rarely name the channel precisely; the setting is coded for the whole eligible set instead and the channel is reported over the full-text studies (RQ1) |
 | 2026-12-15 | v1.3: the role of the LLM assistant is stated for screening **and** extraction, and the author's check is limited to a subset with a reported agreement rate (§4.3, §6) | v1.2 said the author reviews every proposed decision, which was not done. Checking a documented subset is feasible in the time available and can be reported truthfully |
 | 2026-12-15 | Extraction corrections (no change of method): QA5 of S0233, S0419 and S0459; statistics of S0144; citations filled in | Errors found when the extracted values were compared with the full texts. Each is recorded in the `notes` column |
+| 2026-12-15 | v1.4: the ACM Digital Library is dropped as a source; arXiv, OpenAlex and IEEE Xplore remain | Its advanced search, needed for the title/abstract string, was not available to the author without a paid plan. ACM papers are still found through OpenAlex and arXiv (24 records with an ACM DOI). The IEEE Xplore search gives an idea of what may be missed: 20 of its 113 distinct records were in neither OpenAlex nor arXiv |

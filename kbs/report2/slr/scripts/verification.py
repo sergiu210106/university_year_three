@@ -75,6 +75,7 @@ CLAIMS = {
     "S0459": [("key_results", "96.7% ASR on GPT-4o with a Llama-3.3-70B shadow model", r"achieves a 96\.7%"),
               ("defense_effect", "Under SecAlign: 97.5% / 86.9% (gradient-free), 92.1% / 84.6% (gradient-based)", r"97\.5% 86\.9%"),
               ("defense_effect", "Perplexity detection misses 90% of gradient-based documents", r"PPL misses detecting 90%"),
+              ("limitations", "Windowed perplexity misses 100% of gradient-free and 50% of gradient-based documents on MetaTool", r"gradient-free attack on MetaTool is 100%"),
               ("QA5", "Code only on request", r"release code and data under restricted access")]}
 
 

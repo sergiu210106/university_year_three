@@ -1,5 +1,6 @@
 step,description,count
 1,initial search: arxiv,366
 1,initial search: openalex,321
-1,initial search: total (N1),687
-2,after removing duplicates (N2),598
+1,initial search: ieee,114
+1,initial search: total (N1),801
+2,after removing duplicates (N2),618
