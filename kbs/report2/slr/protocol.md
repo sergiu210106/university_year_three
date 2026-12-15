@@ -2,7 +2,7 @@
 
 **Author:** Sergiu-Florian Tuduce, Babeș-Bolyai University
 **Course:** Knowledge-Based Systems, Theoretical Report 2 (SLR)
-**Protocol version:** 1.4, 2026-12-15 (v1.0 defined before the searches were run; changes in §9)
+**Protocol version:** 1.5, 2026-12-15 (v1.0 defined before the searches were run; changes in §9)
 **Guideline followed:** Kitchenham & Charters, *Guidelines for performing Systematic Literature Reviews in Software Engineering*, v2.3, EBSE-2007-01
 
 ---
@@ -92,7 +92,7 @@ For each source the following are recorded in `data/search_log.csv`: the date an
 - **IC4:** written in **English**.
 
 ### 4.2 Exclusion criteria (any one excludes)
-- **EC1:** only **direct** prompt injection or **jailbreaking** by the user of the application, with no untrusted data channel.
+- **EC1:** only **direct** prompt injection or **jailbreaking** by the user of the application, with no untrusted data channel. This includes detectors that classify prompts in general, when the abstract names no data channel and does not separate the task from injected instructions (v1.5).
 - **EC2:** **no empirical evaluation** (position paper, purely conceptual, or a tool description without results).
 - **EC3:** **secondary study** (survey, SLR, SoK without new experiments). It may be cited in the report's background, but is not a primary study.
 - **EC4:** **duplicate**, or an earlier or shorter version of the same study. The most complete version is kept, preferring the peer-reviewed one.
@@ -108,7 +108,7 @@ For each source the following are recorded in `data/search_log.csv`: the date an
 | 4 | Full-text review of a **sample of the eligible set** (see §4.4). Apply IC/EC again on the full text | N₄ |
 | 5 | Final inclusion list | N₅ |
 
-Screening is done by a single reviewer with **LLM assistance**. An LLM assistant proposes a decision for each record from its title and abstract, using the criteria above. The author then checks a **subset** of the proposals (`data/verification_screening.csv`, drawn by `scripts/verification.py`): 40 records drawn at random with a fixed seed, and 40 borderline ones (unclear exclusion criteria, or included studies whose abstract names no indirect channel). Records added by later searches are sampled at the same rate. Agreement is computed on the random part only, because the borderline part does not represent the whole set. The author sees the proposed decision while checking. If agreement on the random part is below 90%, more records are checked before the results are reported. The agreement rate is given in the report, and the use of an LLM is reported as a threat to validity.
+Screening is done by an **LLM assistant**, which decides on each record from its title and abstract using the criteria above. A **second pass** by the same assistant repeats the decision from title and abstract alone, without the first decision shown, for a random sample and a set of borderline records (`data/verification_screening.csv`). Agreement is computed on the random records only. If it is below 90%, more records are checked. Disagreements are resolved by re-reading the abstract, or the full text where needed, and the final decision is recorded. This measures consistency; it is **not a human check**, and the report says so.
 
 ### 4.4 Full-text sample (course relaxation)
 Following the course instructions ("perform a full text review of a number of papers that you feel comfortable with handling"), the full-text review covers **15 studies**. They are chosen by a fixed rule, not by preference:
@@ -137,7 +137,7 @@ Each full-text study is scored on the checklist below: yes = 1, partly = 0.5, no
 
 The data are recorded in the spreadsheet `extraction.xlsx`, one row per full-text study. The form is piloted on 2 studies before the rest are extracted.
 
-The LLM assistant fills in the form and proposes the quality scores, working from the abstract, the opening and the passages of the full text located by keyword (`scripts/facts.sh`, `scripts/sections.py`), not from a complete reading. The author checks the key claims used in the report, and the quality scores of every study, against the PDFs (`data/verification_extraction.csv`, which gives the supporting quote and page).
+The LLM assistant fills in the form and the quality scores, working from the abstract, the opening and the passages of the full text located by keyword (`scripts/facts.sh`, `scripts/sections.py`), not from a complete reading. The key claims used in the report and the quality scores of every study are then compared with the quoted passages (`data/verification_extraction.csv`).
 
 | Group | Fields |
 |---|---|
@@ -171,7 +171,7 @@ For every record in the **eligible set (N₃)**, a shorter title/abstract-level 
 
 - **Search coverage:** Concept 1 is restricted to titles; Scopus, SpringerLink, ScienceDirect and the ACM Digital Library are covered only through OpenAlex; OpenAlex records without abstracts cannot match Concept 2. The quasi-gold-standard check (§3.3) measures the impact.
 - **Preprints:** most studies are not peer-reviewed, which QA6 records.
-- **Selection and extraction:** proposed by an LLM assistant and checked by a single author on a subset only (§4.3, §6); mitigated by recording every decision with its criterion, by reporting the agreement rate, and by an inclusive "when in doubt, include" rule.
+- **Selection and extraction:** done by an LLM assistant without an independent human check (§4.3, §6); mitigated by recording every decision with its criterion and by reporting the agreement of a second pass.
 - **Sample:** only 15 full-text studies (course scope); mitigated by a fixed stratified selection rule and by answering RQ1 over the whole eligible set. The ranking depends on the publication date used; `data/sample_sensitivity.csv` shows which studies would change if age were counted from the first arXiv posting.
 - **Fast-moving field:** results describe the state at the search date.
 
@@ -185,3 +185,4 @@ For every record in the **eligible set (N₃)**, a shorter title/abstract-level 
 | 2026-12-15 | v1.3: the role of the LLM assistant is stated for screening **and** extraction, and the author's check is limited to a subset with a reported agreement rate (§4.3, §6) | v1.2 said the author reviews every proposed decision, which was not done. Checking a documented subset is feasible in the time available and can be reported truthfully |
 | 2026-12-15 | Extraction corrections (no change of method): QA5 of S0233, S0419 and S0459; statistics of S0144; citations filled in | Errors found when the extracted values were compared with the full texts. Each is recorded in the `notes` column |
 | 2026-12-15 | v1.4: the ACM Digital Library is dropped as a source; arXiv, OpenAlex and IEEE Xplore remain | Its advanced search, needed for the title/abstract string, was not available to the author without a paid plan. ACM papers are still found through OpenAlex and arXiv (24 records with an ACM DOI). The IEEE Xplore search gives an idea of what may be missed: 20 of its 113 distinct records were in neither OpenAlex nor arXiv |
+| 2026-12-15 | v1.5: (a) the author's check planned in v1.3 is replaced by a second pass of the LLM assistant; (b) EC1 states how general injection detectors are treated | (a) The author's check was not feasible in the time available. Result: 71 of 82 random records confirmed (first batch 35 of 41; because this was below 90%, a second batch was drawn: 36 of 41). The assistant had already met a few of these records in earlier work, so the pass is not fully blind. (b) Similar detector papers had been decided differently. All EC1 exclusions and the included studies whose abstract names no data channel were re-read. In total 29 decisions changed (24 to excluded, 5 to included); the full-text sample did not change. Extraction: 60 entries compared, 2 corrected (both S0028) |

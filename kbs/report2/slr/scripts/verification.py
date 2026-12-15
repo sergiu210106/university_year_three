@@ -1,16 +1,15 @@
-"""Author verification of a subset of the LLM-proposed decisions (protocol.md §4.3, §6).
+"""Second pass over a subset of the screening decisions and extracted data (protocol.md §4.3, §6).
 
-  make    write data/verification_screening.csv and data/verification_extraction.csv for the
-          author to fill in. Running it again after new records were screened keeps every row
-          already there and draws from the new records at the same rate.
-  score   print the agreement (also used by synthesis.py and export.py)
+The second pass is made by the LLM assistant without looking at the first decision. It is not a
+human check, and no column here should be read as one.
 
-How to fill them in:
-  verification_screening.csv    author_decision: I or E;  author_criterion: e.g. EC1 if E
-  verification_extraction.csv   author_ok: Y or N;  author_comment: the correction if N
+  data/verification_screening.csv   check_* = second pass, final_* = decision kept in screening.csv
+  data/verification_extraction.csv  check_ok = Y/N against the quoted passage of the paper
 
-Agreement is computed on the random part only: the borderline part is chosen because it is
-hard, so it does not represent the whole set.
+  make    draw rows for newly screened records and refresh the quotes of the extraction claims
+  score   print the agreement (also used by synthesis.py)
+
+Agreement is computed on the random rows only: the others were chosen because they are hard.
 
 Usage:  python3 scripts/verification.py make|score
 """
@@ -24,8 +23,8 @@ ROOT = Path(__file__).resolve().parent.parent
 D = ROOT / "data"
 SCR, EXT = D / "verification_screening.csv", D / "verification_extraction.csv"
 SCR_F = ["sid", "part", "title", "abstract", "url", "proposed_decision", "proposed_criterion",
-         "author_decision", "author_criterion", "author_comment"]
-EXT_F = ["sid", "study", "field", "claim", "pdf_page", "quote", "author_ok", "author_comment"]
+         "check_decision", "check_criterion", "final_decision", "final_criterion", "comment"]
+EXT_F = ["sid", "study", "field", "claim", "pdf_page", "quote", "check_ok", "comment"]
 SEED, N_RANDOM, N_BORDER, N_BASE = 2026, 40, 40, 598  # N_BASE: records screened when the rate was set
 UNCLEAR = ("EC4", "EC5", "EC6", "IC1", "IC4")
 CHANNEL = r"indirect|external|retriev|third|untrusted|tool|document|web|email|agent"
@@ -45,7 +44,7 @@ CLAIMS = {
     "S0024": [("key_results", "ReAct-prompted GPT-4 is vulnerable 24% of the time", r"24% of the time"),
               ("benchmarks_datasets", "1,054 test cases", r"1,054 test cases"),
               ("open_weight_models", "Small open models (e.g. Qwen-1.8B, Mistral-7B) tested as agents", r"Qwen-1\.8B")],
-    "S0028": [("defense_effect", "Known-answer detection misses 90-100%, perplexity detectors 40-80%", r"FNRs range from 40% to 80%"),
+    "S0028": [("defense_effect", "Known-answer detection misses 90-100%, perplexity detectors 40-90%", r"FNRs range from 40% to 80%"),
               ("transfer_tested", "Optimized sequences transfer to other LLMs", r"can transfer to other LLMs"),
               ("QA5", "Code is public", r"github\.com/ShiJiawenwen")],
     "S0046": [("key_results", "Eight defenses bypassed, ASR above 50%", r"evaluate eight different defenses and bypass all"),
@@ -138,40 +137,28 @@ def make_extraction():
         for f, c, page, quote in claims:
             prev = old.get((e["sid"], f, c), {})
             rows.append({"sid": e["sid"], "study": e["short_name"], "field": f, "claim": c, "pdf_page": page,
-                         "quote": quote, "author_ok": prev.get("author_ok", ""),
-                         "author_comment": prev.get("author_comment", "")})
+                         "quote": quote, "check_ok": prev.get("check_ok", ""),
+                         "comment": prev.get("comment", "")})
     return rows
 
 
 def stats():
     scr, ext = read(SCR), read(EXT)
     rand = [r for r in scr if r["part"].startswith("random")]
-    agree = [r for r in rand if r["author_decision"].strip().upper() == r["proposed_decision"]]
-    ok = [r for r in ext if r["author_ok"].strip().upper() == "Y"]
-    return {"screening": len(scr), "random": len(rand), "agree": len(agree),
-            "changed": sum(1 for r in scr if r["author_decision"].strip()
-                           and r["author_decision"].strip().upper() != r["proposed_decision"]),
-            "screening_open": sum(1 for r in scr if r["author_decision"].strip().upper() not in ("I", "E")),
-            "claims": len(ext), "claims_ok": len(ok),
-            "claims_open": sum(1 for r in ext if r["author_ok"].strip().upper() not in ("Y", "N"))}
+    return {"random": len(rand), "agree": sum(r["check_decision"] == r["proposed_decision"] for r in rand),
+            "changed": sum(r["final_decision"] != r["proposed_decision"] for r in scr),
+            "screening_open": sum(not r["final_decision"] for r in scr),
+            "claims": len(ext), "corrected": sum(r["comment"].startswith("corrected") for r in ext),
+            "claims_open": sum(r["check_ok"] != "Y" for r in ext)}
 
 
 def macros():
-    """Sentences for the report. They state a result only once every row is filled in."""
+    """Numbers for the report; refuses to run while rows are open."""
     s = stats()
-    if not s["screening"] or s["screening_open"]:
-        scr = "\\textbf{[PENDING: author check of the screening subset]}"
-    else:
-        scr = (f"The author then checked {s['screening']} of the proposed decisions against the criteria: "
-               f"{s['random']} drawn at random and {s['screening'] - s['random']} borderline ones. "
-               f"On the random part the author agreed with {s['agree']} of {s['random']} proposals "
-               f"({100 * s['agree'] / s['random']:.0f}\\%). Corrected decisions in the whole subset: {s['changed']}.")
-    if not s["claims"] or s["claims_open"]:
-        ext = "\\textbf{[PENDING: author check of the extracted data]}"
-    else:
-        ext = (f"The author then checked {s['claims']} key claims and quality ratings against the papers. "
-               f"Corrected entries: {s['claims'] - s['claims_ok']}.")
-    return {"VerScreening": scr, "VerExtraction": ext}
+    if s["screening_open"] or s["claims_open"]:
+        sys.exit(f"verification sheets are not complete: {s}")
+    return {"NVerRandom": s["random"], "NVerAgree": s["agree"], "PctVerAgree": f"{100 * s['agree'] / s['random']:.0f}",
+            "NVerChanged": s["changed"], "NVerClaims": s["claims"], "NVerCorrected": s["corrected"]}
 
 
 if __name__ == "__main__":

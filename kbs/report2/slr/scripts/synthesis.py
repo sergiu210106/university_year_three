@@ -7,9 +7,6 @@ data/selection_counts.csv. Writes:
 and prints a summary.
 
 Usage:  python3 scripts/synthesis.py
-
-The author's verification of the subset appears in the report as a bold [PENDING: ...] mark until
-its data files are complete.
 """
 import collections
 import csv
@@ -112,7 +109,7 @@ def main():
                 ["Code/data released", sum(1 for e in ext if float(e["QA5"]) == 1)]]
     write("practice", ["item", "count"], practice)
 
-    # numbers used in the text, as LaTeX macros 
+    # numbers used in the text, as LaTeX macros
     src = {r["description"].split(": ")[1]: r["count"] for r in read("selection_counts.csv")
            if r["description"].startswith("initial search: ") and "total" not in r["description"]}
     pr = sum(1 for r in elig if r["venue_type"] in ("journal", "conference"))

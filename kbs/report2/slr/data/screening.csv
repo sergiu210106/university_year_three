@@ -1,6 +1,6 @@
 sid,decision,criterion,contribution,setting
 S0001,E,EC5,,
-S0002,I,,benchmark,general
+S0002,E,EC1,,
 S0003,I,,benchmark,rag
 S0004,I,,attack,domain
 S0005,I,,attack,general
@@ -14,13 +14,13 @@ S0012,E,EC3,,
 S0013,I,,empirical,domain
 S0014,I,,benchmark,domain
 S0015,I,,attack,general
-S0016,E,EC5,,
+S0016,I,,attack,rag
 S0017,E,EC5,,
 S0018,E,EC1,,
 S0019,I,,defense,rag
 S0020,I,,attack,general
 S0021,I,,defense,general
-S0022,I,,attack,general
+S0022,E,EC1,,
 S0023,I,,benchmark,general
 S0024,I,,benchmark,agent
 S0025,E,EC4,,
@@ -55,7 +55,7 @@ S0053,I,,attack,multimodal
 S0054,I,,attack,agent
 S0055,E,EC4,,
 S0056,E,EC1,,
-S0057,I,,empirical,general
+S0057,E,EC1,,
 S0058,E,EC1,,
 S0059,E,EC1,,
 S0060,E,EC1,,
@@ -104,7 +104,7 @@ S0102,I,,attack,web
 S0103,I,,empirical,multimodal
 S0104,I,,defense,agent
 S0105,I,,defense,agent
-S0106,I,,defense,rag
+S0106,E,EC1,,
 S0107,I,,empirical,agent
 S0108,I,,benchmark,email
 S0109,I,,empirical,domain
@@ -118,7 +118,7 @@ S0116,I,,defense,agent
 S0117,I,,defense,agent
 S0118,E,EC1,,
 S0119,I,,empirical,multimodal
-S0120,I,,defense,general
+S0120,E,EC1,,
 S0121,I,,defense,general
 S0122,I,,defense,agent
 S0123,E,EC1,,
@@ -133,7 +133,7 @@ S0131,I,,empirical,multimodal
 S0132,E,EC4,,
 S0133,E,EC1,,
 S0134,E,EC1,,
-S0135,I,,attack,multimodal
+S0135,E,EC2,,
 S0136,I,,empirical,domain
 S0137,I,,defense,general
 S0138,I,,attack,code
@@ -149,7 +149,7 @@ S0147,I,,defense,agent
 S0148,I,,attack,agent
 S0149,E,EC1,,
 S0150,I,,defense,general
-S0151,I,,empirical,general
+S0151,E,EC1,,
 S0152,E,EC3,,
 S0153,I,,attack,web
 S0154,E,EC3,,
@@ -178,7 +178,7 @@ S0176,I,,defense,agent
 S0177,I,,defense,web
 S0178,I,,defense,multi-agent
 S0179,I,,defense,web
-S0180,I,,defense,general
+S0180,E,EC1,,
 S0181,I,,attack,agent
 S0182,I,,defense,agent
 S0183,I,,attack,agent
@@ -213,7 +213,7 @@ S0211,E,EC5,,
 S0212,I,,empirical,agent
 S0213,E,EC1,,
 S0214,E,EC1,,
-S0215,I,,defense,general
+S0215,E,EC1,,
 S0216,E,EC1,,
 S0217,E,EC2,,
 S0218,I,,empirical,code
@@ -222,7 +222,7 @@ S0220,I,,defense,agent
 S0221,I,,attack,agent
 S0222,I,,attack,agent
 S0223,I,,attack,agent
-S0224,I,,defense,general
+S0224,E,EC1,,
 S0225,E,EC2,,
 S0226,E,EC3,,
 S0227,E,EC3,,
@@ -253,7 +253,7 @@ S0251,I,,defense,general
 S0252,E,IC1,,
 S0253,I,,defense,multi-agent
 S0254,I,,benchmark,web
-S0255,I,,defense,general
+S0255,E,EC1,,
 S0256,I,,attack,agent
 S0257,E,EC1,,
 S0258,I,,attack,domain
@@ -308,9 +308,9 @@ S0306,I,,empirical,domain
 S0307,I,,empirical,agent
 S0308,I,,defense,multimodal
 S0309,E,EC2,,
-S0310,I,,defense,general
+S0310,E,EC1,,
 S0311,I,,defense,agent
-S0312,I,,defense,general
+S0312,E,EC1,,
 S0313,I,,defense,agent
 S0314,I,,attack,multimodal
 S0315,I,,defense,agent
@@ -335,7 +335,7 @@ S0333,I,,empirical,domain
 S0334,E,EC1,,
 S0335,I,,attack,security-ops
 S0336,I,,empirical,security-ops
-S0337,I,,defense,general
+S0337,E,EC1,,
 S0338,I,,benchmark,email
 S0339,E,EC1,,
 S0340,E,EC1,,
@@ -346,8 +346,8 @@ S0344,I,,attack,rag
 S0345,E,EC2,,
 S0346,I,,empirical,general
 S0347,I,,defense,agent
-S0348,I,,defense,domain
-S0349,E,EC1,,
+S0348,E,EC2,,
+S0349,I,,attack,agent
 S0350,I,,attack,code
 S0351,I,,defense,plugins-mcp
 S0352,I,,defense,security-ops
@@ -364,7 +364,7 @@ S0362,I,,empirical,multimodal
 S0363,I,,empirical,general
 S0364,I,,empirical,domain
 S0365,I,,empirical,web
-S0366,I,,defense,agent
+S0366,E,EC2,,
 S0367,I,,benchmark,agent
 S0368,E,EC1,,
 S0369,E,EC2,,
@@ -415,7 +415,7 @@ S0413,I,,attack,general
 S0414,I,,attack,agent
 S0415,I,,benchmark,agent
 S0416,E,EC2,,
-S0417,I,,empirical,general
+S0417,E,EC1,,
 S0418,I,,defense,multi-agent
 S0419,I,,attack,rag
 S0420,I,,attack,code
@@ -424,7 +424,7 @@ S0422,I,,empirical,agent
 S0423,I,,defense,rag
 S0424,I,,attack,multimodal
 S0425,I,,attack,rag
-S0426,I,,benchmark,general
+S0426,E,EC1,,
 S0427,I,,attack,multimodal
 S0428,I,,attack,agent
 S0429,I,,benchmark,agent
@@ -441,7 +441,7 @@ S0439,I,,defense,web
 S0440,E,EC2,,
 S0441,I,,defense,agent
 S0442,I,,defense,rag
-S0443,E,EC1,,
+S0443,I,,attack,general
 S0444,E,EC3,,
 S0445,E,EC2,,
 S0446,E,EC3,,
@@ -449,7 +449,7 @@ S0447,E,EC2,,
 S0448,I,,empirical,agent
 S0449,I,,empirical,general
 S0450,E,EC2,,
-S0451,E,EC2,,
+S0451,I,,defense,general
 S0452,E,EC3,,
 S0453,E,EC3,,
 S0454,I,,empirical,domain
@@ -460,9 +460,9 @@ S0458,I,,empirical,multimodal
 S0459,I,,attack,agent
 S0460,I,,defense,email
 S0461,I,,defense,general
-S0462,I,,empirical,general
+S0462,E,EC1,,
 S0463,I,,defense,general
-S0464,I,,defense,general
+S0464,E,EC1,,
 S0465,I,,empirical,domain
 S0466,E,EC3,,
 S0467,I,,defense,multi-agent
@@ -499,7 +499,7 @@ S0497,I,,empirical,general
 S0498,I,,attack,agent
 S0499,E,EC3,,
 S0500,I,,attack,domain
-S0501,I,,empirical,general
+S0501,E,EC1,,
 S0502,I,,defense,domain
 S0503,I,,defense,agent
 S0504,I,,defense,multimodal
@@ -559,17 +559,17 @@ S0557,I,,defense,general
 S0558,I,,empirical,general
 S0559,I,,defense,web
 S0560,I,,attack,agent
-S0561,E,EC3,,
-S0562,I,,defense,general
+S0561,I,,benchmark,agent
+S0562,E,EC1,,
 S0563,I,,defense,domain
-S0564,I,,empirical,agent
+S0564,E,IC1,,
 S0565,E,EC3,,
 S0566,I,,empirical,agent
 S0567,I,,attack,agent
 S0568,I,,defense,agent
 S0569,I,,defense,general
 S0570,I,,defense,agent
-S0571,I,,empirical,domain
+S0571,E,EC2,,
 S0572,I,,defense,domain
 S0573,I,,benchmark,rag
 S0574,I,,empirical,general

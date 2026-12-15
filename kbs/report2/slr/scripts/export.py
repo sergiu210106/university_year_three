@@ -128,8 +128,8 @@ def main():
                   ["search_log", "Date, exact query and number of hits per source"],
                   ["selection", "Number of records after each selection step"],
                   ["fulltext_excl", "Studies excluded at full-text review, with reason"],
-                  ["verif_screening", "Subset of the screening decisions checked by the author (protocol section 4.3)"],
-                  ["verif_extraction", "Key claims and quality scores checked by the author against the PDFs (protocol section 6)"]]
+                  ["verif_screening", "Second pass of the LLM assistant over a subset of the screening decisions (protocol section 4.3)"],
+                  ["verif_extraction", "Key claims and quality scores compared with the quoted passages (protocol section 6)"]]
         fods = ('<?xml version="1.0" encoding="UTF-8"?><office:document '
                 'xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" '
                 'xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" '

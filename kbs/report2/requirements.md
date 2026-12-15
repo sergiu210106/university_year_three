@@ -135,7 +135,7 @@ The SLR reviews **literature, not the app**. The repo shapes it only in these wa
 - [x] Review protocol (need, RQs, databases, search string, IC/EC, QA checklist, extraction/synthesis plan)
 - [x] Search log: date, exact string and hits per database
 - [x] Selection counts N₁…N₅ and the flow diagram
-- [ ] Data-extraction spreadsheet (15 rows) and quality-assessment scores (**filled in; author check of the subset open**: `slr/data/verification_*.csv`)
+- [x] Data-extraction spreadsheet (15 rows) and quality-assessment scores (second LLM pass done, no human check: `slr/data/verification_*.csv`)
 - [x] Charts/tables of the synthesis
 - [ ] Report PDF in the 5-part structure (section 2.6) with bibliography
 - [ ] Protocol PDF and extraction spreadsheet exported for the form
