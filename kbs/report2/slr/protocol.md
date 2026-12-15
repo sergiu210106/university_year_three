@@ -108,7 +108,7 @@ For each source the following are recorded in `data/search_log.csv`: the date an
 | 4 | Full-text review of a **sample of the eligible set** (see §4.4). Apply IC/EC again on the full text | N₄ |
 | 5 | Final inclusion list | N₅ |
 
-Screening is done by an **LLM assistant**, which decides on each record from its title and abstract using the criteria above. A **second pass** by the same assistant repeats the decision from title and abstract alone, without the first decision shown, for a random sample and a set of borderline records (`data/verification_screening.csv`). Agreement is computed on the random records only. If it is below 90%, more records are checked. Disagreements are resolved by re-reading the abstract, or the full text where needed, and the final decision is recorded. This measures consistency; it is **not a human check**, and the report says so.
+Screening is done by an **LLM assistant**, which decides on each record from its title and abstract using the criteria above. A **second pass** by the same assistant repeats the decision from title and abstract alone, without the first decision shown, for a random sample and a set of borderline records (`data/verification_screening.csv`). Agreement is computed on the random records only. If it is below 90%, more records are checked. Disagreements are resolved by re-reading the abstract, or the full text where needed, and the final decision is recorded. This measures consistency; it is not a human check.
 
 ### 4.4 Full-text sample (course relaxation)
 Following the course instructions ("perform a full text review of a number of papers that you feel comfortable with handling"), the full-text review covers **15 studies**. They are chosen by a fixed rule, not by preference:
@@ -137,7 +137,7 @@ Each full-text study is scored on the checklist below: yes = 1, partly = 0.5, no
 
 The data are recorded in the spreadsheet `extraction.xlsx`, one row per full-text study. The form is piloted on 2 studies before the rest are extracted.
 
-The LLM assistant fills in the form and the quality scores, working from the abstract, the opening and the passages of the full text located by keyword (`scripts/facts.sh`, `scripts/sections.py`), not from a complete reading. The key claims used in the report and the quality scores of every study are then compared with the quoted passages (`data/verification_extraction.csv`).
+The LLM assistant fills in the form and the quality scores, working from the abstract, the opening and the passages of the full text located by keyword (`scripts/facts.sh`, `scripts/sections.py`), not from a complete reading. The key claims used in the report and the quality scores of every study are then compared with the quoted passages (`data/verification_extraction.csv`). The author also reads the full-text studies and confirms the extracted data.
 
 | Group | Fields |
 |---|---|
@@ -171,7 +171,7 @@ For every record in the **eligible set (N₃)**, a shorter title/abstract-level 
 
 - **Search coverage:** Concept 1 is restricted to titles; Scopus, SpringerLink, ScienceDirect and the ACM Digital Library are covered only through OpenAlex; OpenAlex records without abstracts cannot match Concept 2. The quasi-gold-standard check (§3.3) measures the impact.
 - **Preprints:** most studies are not peer-reviewed, which QA6 records.
-- **Selection and extraction:** done by an LLM assistant without an independent human check (§4.3, §6); mitigated by recording every decision with its criterion and by reporting the agreement of a second pass.
+- **Selection and extraction:** done by an LLM assistant (§4.3, §6); mitigated by the author's reading of the full-text studies, by recording every decision with its criterion and by reporting the agreement of a second pass.
 - **Sample:** only 15 full-text studies (course scope); mitigated by a fixed stratified selection rule and by answering RQ1 over the whole eligible set. The ranking depends on the publication date used; `data/sample_sensitivity.csv` shows which studies would change if age were counted from the first arXiv posting.
 - **Fast-moving field:** results describe the state at the search date.
 
@@ -186,3 +186,4 @@ For every record in the **eligible set (N₃)**, a shorter title/abstract-level 
 | 2026-12-15 | Extraction corrections (no change of method): QA5 of S0233, S0419 and S0459; statistics of S0144; citations filled in | Errors found when the extracted values were compared with the full texts. Each is recorded in the `notes` column |
 | 2026-12-15 | v1.4: the ACM Digital Library is dropped as a source; arXiv, OpenAlex and IEEE Xplore remain | Its advanced search, needed for the title/abstract string, was not available to the author without a paid plan. ACM papers are still found through OpenAlex and arXiv (24 records with an ACM DOI). The IEEE Xplore search gives an idea of what may be missed: 20 of its 113 distinct records were in neither OpenAlex nor arXiv |
 | 2026-12-15 | v1.5: (a) the author's check planned in v1.3 is replaced by a second pass of the LLM assistant; (b) EC1 states how general injection detectors are treated | (a) The author's check was not feasible in the time available. Result: 71 of 82 random records confirmed (first batch 35 of 41; because this was below 90%, a second batch was drawn: 36 of 41). The assistant had already met a few of these records in earlier work, so the pass is not fully blind. (b) Similar detector papers had been decided differently. All EC1 exclusions and the included studies whose abstract names no data channel were re-read. In total 29 decisions changed (24 to excluded, 5 to included); the full-text sample did not change. Extraction: 60 entries compared, 2 corrected (both S0028) |
+| 2026-12-15 | Extraction check (no change of method): the author read the full-text studies and confirmed the extracted data | Adds a human check of the extraction. The screening decisions were checked only by the second pass (v1.5) |
