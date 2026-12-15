@@ -2,7 +2,7 @@
 
 **Author:** Sergiu-Florian Tuduce, Babeș-Bolyai University
 **Course:** Knowledge-Based Systems, Theoretical Report 2 (SLR)
-**Protocol version:** 1.2, 2026-12-13 (v1.0 defined before the searches were run; changes in §9)
+**Protocol version:** 1.3, 2026-12-15 (v1.0 defined before the searches were run; changes in §9)
 **Guideline followed:** Kitchenham & Charters, *Guidelines for performing Systematic Literature Reviews in Software Engineering*, v2.3, EBSE-2007-01
 
 ---
@@ -111,7 +111,7 @@ For each source the following are recorded in `data/search_log.csv`: the date an
 | 4 | Full-text review of a **sample of the eligible set** (see §4.4). Apply IC/EC again on the full text | N₄ |
 | 5 | Final inclusion list | N₅ |
 
-Screening is done by a single reviewer with **LLM assistance**. An LLM assistant proposes a decision for each record from its title and abstract, using the criteria above; the author reviews every proposed decision and all borderline ones. This is reported as a threat to validity.
+Screening is done by a single reviewer with **LLM assistance**. An LLM assistant proposes a decision for each record from its title and abstract, using the criteria above. The author then checks a **subset** of the proposals (`data/verification_screening.csv`, drawn by `scripts/verification.py`): 40 records drawn at random with a fixed seed, and 40 borderline ones (unclear exclusion criteria, or included studies whose abstract names no indirect channel). Records added by later searches are sampled at the same rate. Agreement is computed on the random part only, because the borderline part does not represent the whole set. The author sees the proposed decision while checking. If agreement on the random part is below 90%, more records are checked before the results are reported. The agreement rate is given in the report, and the use of an LLM is reported as a threat to validity.
 
 ### 4.4 Full-text sample (course relaxation)
 Following the course instructions ("perform a full text review of a number of papers that you feel comfortable with handling"), the full-text review covers **15 studies**. They are chosen by a fixed rule, not by preference:
@@ -140,6 +140,8 @@ Each full-text study is scored on the checklist below: yes = 1, partly = 0.5, no
 
 The data are recorded in the spreadsheet `extraction.xlsx`, one row per full-text study. The form is piloted on 2 studies before the rest are extracted.
 
+The LLM assistant fills in the form and proposes the quality scores from the full text. The author checks the key claims used in the report, and the quality scores of every study, against the PDFs (`data/verification_extraction.csv`, which gives the supporting quote and page).
+
 | Group | Fields |
 |---|---|
 | Bibliographic | ID, title, authors, year, venue, venue type (journal / conference / preprint), DOI or arXiv ID, citations |
@@ -159,7 +161,7 @@ For every record in the **eligible set (N₃)**, a shorter title/abstract-level 
 - **Descriptive:**
   - publications per year and per venue type;
   - contribution types;
-  - settings and channels over the eligible set (RQ1);
+  - settings over the eligible set, and channels over the full-text studies (RQ1; see §9, v1.2);
   - charts produced by `scripts/synthesis.py` from the CSV and spreadsheet.
 - **Tabular:**
   - one table per RQ over the 15 full-text studies (attack techniques × access; defenses × stage × reported effectiveness; benchmarks/models/metrics).
@@ -172,8 +174,8 @@ For every record in the **eligible set (N₃)**, a shorter title/abstract-level 
 
 - **Search coverage:** Concept 1 is restricted to titles; Scopus, SpringerLink and ScienceDirect are queried only through OpenAlex; OpenAlex records without abstracts cannot match Concept 2. The quasi-gold-standard check (§3.3) measures the impact.
 - **Preprints:** most studies are not peer-reviewed, which QA6 records.
-- **Selection:** a single reviewer with LLM-assisted screening; mitigated by recording every decision with its reason and by an inclusive "when in doubt, include" rule.
-- **Sample:** only 15 full-text studies (course scope); mitigated by a fixed stratified selection rule and by answering RQ1 over the whole eligible set.
+- **Selection and extraction:** proposed by an LLM assistant and checked by a single author on a subset only (§4.3, §6); mitigated by recording every decision with its criterion, by reporting the agreement rate, and by an inclusive "when in doubt, include" rule.
+- **Sample:** only 15 full-text studies (course scope); mitigated by a fixed stratified selection rule and by answering RQ1 over the whole eligible set. The ranking depends on the publication date used; `data/sample_sensitivity.csv` shows which studies would change if age were counted from the first arXiv posting.
 - **Fast-moving field:** results describe the state at the search date.
 
 ## 9. Protocol changes log
@@ -183,3 +185,5 @@ For every record in the **eligible set (N₃)**, a shorter title/abstract-level 
 | 2026-12-13 | v1.0 | — |
 | 2026-12-13 | v1.1: added `data` to Concept 2 | Quasi-gold-standard check (§3.3) on the v1.0 arXiv run: 9/10 known studies retrieved. ASTRA (arXiv:2507.07417) was missed: its abstract frames the indirect setting as "separate instructions and data" and uses no other Concept 2 term. That framing is in scope under IC1. arXiv hits: 342 → 366. v1.0 raw results kept in `data/raw/v1.0/` |
 | 2026-12-13 | v1.2: the injection channel is coded only for full-text studies, not at title/abstract level | Abstracts rarely name the channel precisely; the setting is coded for the whole eligible set instead and the channel is reported over the full-text studies (RQ1) |
+| 2026-12-15 | v1.3: the role of the LLM assistant is stated for screening **and** extraction, and the author's check is limited to a subset with a reported agreement rate (§4.3, §6) | v1.2 said the author reviews every proposed decision, which was not done. Checking a documented subset is feasible in the time available and can be reported truthfully |
+| 2026-12-15 | Extraction corrections (no change of method): QA5 of S0233, S0419 and S0459; statistics of S0144; citations filled in | Errors found when the extracted values were compared with the full texts. Each is recorded in the `notes` column |

@@ -1,0 +1,19 @@
+stratum,sid,title,first_posted,cites_per_year_posted,in_sample,in_alternative
+attack,S0459,Prompt Injection Attack to Tool Selection in LLM Agents,2025-04-28,161.72,yes,yes
+attack,S0046,Adaptive Attacks Break Defenses Against Indirect Prompt Injection Attacks on LLM Agents,2025-01-01,131.51,yes,yes
+attack,S0028,Optimization-based Prompt Injection Attack to LLM-as-a-Judge,2024-03-26,111.93,yes,yes
+attack,S0015,Automatic and Universal Prompt Injection Attacks against Large Language Models,2024-03-07,110.19,yes,yes
+attack,S0544,SkillJect: Effectively Automating Skill-Based Prompt Injection for Skill-Enabled Agents,2026-02-15,88.58,,yes
+attack,S0419,Overcoming the Retrieval Barrier: Indirect Prompt Injection in the Wild for LLM Systems,2026-01-11,52.18,yes,
+benchmark+empirical,S0010,AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents,2024-01-01,566.7,yes,yes
+benchmark+empirical,S0024,InjecAgent: Benchmarking Indirect Prompt Injections in Tool-Integrated Large Language Model Agents,2024-01-01,526.34,yes,yes
+benchmark+empirical,S0023,Formalizing and Benchmarking Prompt Injection Attacks and Defenses,2023-10-19,284.65,yes,yes
+benchmark+empirical,S0066,Benchmarking and Defending against Indirect Prompt Injection Attacks on Large Language Models,2023-12-21,233.99,yes,yes
+benchmark+empirical,S0162,WASP: Benchmarking Web Agent Security Against Prompt Injection Attacks,2025-01-01,136.65,yes,yes
+defense,S0150,StruQ: Defending Against Prompt Injection with Structured Queries,2024-02-09,229.78,yes,yes
+defense,S0081,Defending Against Indirect Prompt Injection Attacks With Spotlighting,2024-03-20,209.34,yes,yes
+defense,S0144,SecAlign: Defending Against Prompt Injection with Preference Optimization,2024-10-07,197.06,yes,yes
+defense,S0126,PromptArmor: Simple yet Effective Prompt Injection Defenses,2025-07-21,150.4,,yes
+defense,S0078,DataSentinel: A Game-Theoretic Detection of Prompt Injection Attacks,2025-04-15,149.23,,yes
+defense,S0233,AttriGuard: Defeating Indirect Prompt Injection in LLM Agents via Causal Attribution of Tool Invocations,2026-03-11,110.76,yes,
+defense,S0115,MELON: Provable Defense Against Indirect Prompt Injection Attacks in AI Agents,2025-02-07,100.8,yes,

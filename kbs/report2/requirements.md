@@ -101,7 +101,7 @@ Kitchenham's guidelines and both example SLRs include these. Adding them makes t
 | # | Decision | Rationale |
 |---|---|---|
 | D1 | **Topic: indirect prompt injection (IPI) against LLM-integrated applications and agents**, covering attacks, defenses, benchmarks and evaluation metrics | Directly related to Report 1 (R1). The narrow log/SOC niche has about 5–10 papers, too few for an SLR, so the lack of log/SOC coverage becomes a **finding** (the gap the thesis fills) |
-| D2 | **Sources: IEEE Xplore, ACM DL, SpringerLink, ScienceDirect, Scopus, plus arXiv** (as grey literature). **Decided** | Most IPI work is on arXiv. Preprints are flagged in quality assessment (a "peer-reviewed?" QA question) and in the threats to validity |
+| D2 | **Sources: arXiv** (as grey literature), **OpenAlex, IEEE Xplore and ACM DL**. SpringerLink, ScienceDirect and Scopus are covered only through OpenAlex (protocol §3.1). If the IEEE and ACM exports are not done by Dec 17, the review uses arXiv and OpenAlex only and says so | Springer, Elsevier and Scopus have no open search interface. Most IPI work is on arXiv. Preprints are flagged in quality assessment (a "peer-reviewed?" QA question) and in the threats to validity |
 | D3 | **About 15 papers** in the final full-text-reviewed set | Uses the step-4 relaxation: enough for trend tables and charts, and feasible by the deadline |
 | D4 | **Deadline: week 12 = next week (Dec 14–20, 2026). Submit as early as possible, target Dec 18** | The user confirmed week 12 is next week. Fast-track schedule in section 8 |
 | D5 | Overleaf project based on `latex-template.zip`, same setup as `../report1/latex/` | R2, R3 |
@@ -132,11 +132,11 @@ The SLR reviews **literature, not the app**. The repo shapes it only in these wa
 ## 7. Deliverables checklist
 
 - [ ] Overleaf project created from the template; radu.gaceanu@ubbcluj.ro added as collaborator
-- [ ] Review protocol (need, RQs, databases, search string, IC/EC, QA checklist, extraction/synthesis plan)
-- [ ] Search log: date, exact string and hits per database
+- [x] Review protocol (need, RQs, databases, search string, IC/EC, QA checklist, extraction/synthesis plan)
+- [ ] Search log: date, exact string and hits per database (**IEEE and ACM missing**)
 - [ ] Selection counts N₁…N₅ and the flow diagram
-- [ ] Data-extraction spreadsheet (about 15 rows) and quality-assessment scores
-- [ ] Charts/tables of the synthesis
+- [ ] Data-extraction spreadsheet (15 rows) and quality-assessment scores (**filled in; author check of the subset open**: `slr/data/verification_*.csv`)
+- [x] Charts/tables of the synthesis
 - [ ] Report PDF in the 5-part structure (section 2.6) with bibliography
 - [ ] Protocol PDF and extraction spreadsheet exported for the form
 - [ ] Uploaded through the form (R6) before the deadline: report PDF, protocol, spreadsheet

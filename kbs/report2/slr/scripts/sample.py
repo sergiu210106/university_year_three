@@ -8,7 +8,9 @@ of each stratum form the sample. Studies later excluded on full text are listed 
 data/fulltext_exclusions.csv (sid,criterion,reason) and are replaced by the next in rank.
 
 Outputs: data/citations.csv (cache of OpenAlex lookups), data/ranking.csv (full
-ranking per stratum), data/sample.csv (the selected studies).
+ranking per stratum), data/sample.csv (the selected studies), data/sample_sensitivity.csv
+(which studies the rule would pick if age were counted from the first arXiv posting
+instead of the publication date; reported as a threat to validity, not used to select).
 
 Usage:  python3 scripts/sample.py [--refresh]
 """
@@ -89,6 +91,27 @@ def fetch_citations(rows, refresh):
     return cache
 
 
+def sensitivity(ranked, chosen, excluded):
+    posted = {r["arxiv_id"]: r["date"] for r in csv.DictReader((D / "raw" / "arxiv.csv").open())}
+    alt = []
+    for r in ranked:
+        first = min(r["publication_date"], posted.get(r["arxiv_id"], r["publication_date"]))
+        years = max(0.5, (SEARCH_DATE - dt.date.fromisoformat(first)).days / 365.25)
+        alt.append(dict(r, first_posted=first, cites_per_year_posted=round(r["cited_by_count"] / years, 2)))
+    alt.sort(key=lambda r: (r["stratum"], -r["cites_per_year_posted"], r["peer_reviewed"] != "yes"))
+    fields = ["stratum", "sid", "title", "first_posted", "cites_per_year_posted", "in_sample", "in_alternative"]
+    out = []
+    for stratum in sorted({r["stratum"] for r in alt}):
+        top = [r["sid"] for r in alt if r["stratum"] == stratum and r["sid"] not in excluded][:PER_STRATUM]
+        out += [dict({k: r[k] for k in fields[:5]}, in_sample="yes" if r["sid"] in chosen else "",
+                     in_alternative="yes" if r["sid"] in top else "")
+                for r in alt if r["stratum"] == stratum and (r["sid"] in chosen or r["sid"] in top)]
+    with (D / "sample_sensitivity.csv").open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
+        w.writeheader()
+        w.writerows(out)
+
+
 def main():
     merged = {r["sid"]: r for r in csv.DictReader((D / "merged.csv").open())}
     screening = list(csv.DictReader((D / "screening.csv").open()))
@@ -131,6 +154,7 @@ def main():
             w = csv.DictWriter(f, fieldnames=out_fields, lineterminator="\n")
             w.writeheader()
             w.writerows(data)
+    sensitivity(ranked, {r["sid"] for r in sample}, excluded)
     for r in sample:
         print(f"{r['stratum']:20} {r['sid']} {r['cites_per_year']:8} {r['peer_reviewed']:3} "
               f"{r['title'][:70]}")

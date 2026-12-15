@@ -15,6 +15,15 @@ D = ROOT / "data"
 OUT = ROOT.parent / "latex" / "studies.bib"
 
 
+# Author lists that the sources store partly in Cyrillic, which pdfLaTeX cannot typeset.
+# Spelling as registered by the publisher in Crossref.
+AUTHORS = {
+    "S0336": "Yenlik Begimbayeva; Aida Mukazhanova; Gulzada Mussapirova; Azhar Analiyeva; "
+             "Gulnar Mamatova; Nurzhigit Smailov; Nurzhamal Kashkimbayeva",
+    "S0452": "Saidakhror Gulyamov; Said Gulyamov; Andrey Rodionov; Rustam Khursanov; "
+             "Kambariddin Mekhmonov; Djakhongir Babaev; Akmaljon Rakhimjonov"}
+
+
 def esc(s):
     s = re.sub(r"\s+", " ", s).strip()
     return re.sub(r"([&%_#$])", r"\\\1", s)
@@ -32,7 +41,7 @@ def main():
         venue, vtype, year = r["venue"], r["venue_type"], r["year"]
         if sid in ft:
             venue, vtype, year = ft[sid]["venue"], ft[sid]["venue_type"], ft[sid]["year"]
-        authors = " and ".join(a.strip() for a in r["authors"].split(";") if a.strip())
+        authors = " and ".join(a.strip() for a in AUTHORS.get(sid, r["authors"]).split(";") if a.strip())
         f = {"title": "{" + esc(r["title"]) + "}", "author": esc(authors), "year": year}
         if vtype == "preprint" or venue.lower().startswith("arxiv"):
             kind = "misc"

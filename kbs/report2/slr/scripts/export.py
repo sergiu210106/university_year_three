@@ -1,7 +1,8 @@
 """Build the files uploaded with the report (protocol.md §6, requirements.md §2.7).
 
   protocol.pdf      from protocol.md (minimal Markdown -> HTML -> PDF via LibreOffice)
-  extraction.xlsx   sheets: README, extraction, quality, screening, search_log, selection
+  extraction.xlsx   sheets: README, extraction, quality, screening, search_log, selection,
+                    fulltext_excl, verif_screening, verif_extraction
                     (flat ODS written here, converted to xlsx via LibreOffice)
 
 Usage:  python3 scripts/export.py      (needs `soffice` on PATH)
@@ -116,16 +117,19 @@ def main():
         ext = read("extraction.csv")
         qcols = [ext[0].index(c) for c in ["sid", "short_name"] + [f"QA{i}" for i in range(1, 8)] + ["QA_total"]]
         quality = [[r[c] for c in qcols] for r in ext]
+        version = re.search(r"Protocol version:\*\* ([\d.]+)", (ROOT / "protocol.md").read_text()).group(1)
         readme = [["SLR: Indirect prompt injection against LLM-integrated applications and agents"],
-                  ["Author: Sergiu-Florian Tuduce, Babes-Bolyai University. Protocol v1.2, search date 2026-12-13."],
+                  [f"Author: Sergiu-Florian Tuduce, Babes-Bolyai University. Protocol v{version}. Search dates: see search_log."],
                   [""],
                   ["Sheet", "Content"],
-                  ["extraction", "Data-extraction form: one row per full-text study (N5), fields defined in protocol section 6"],
+                  ["extraction", "Data-extraction form: one row per full-text study (N5), filled in by an LLM assistant; fields defined in protocol section 6"],
                   ["quality", "Quality-assessment scores QA1-QA7 (protocol section 5): 1 = yes, 0.5 = partly, 0 = no"],
-                  ["screening", "Title/abstract screening of all N2 records: decision I/E, criterion, contribution and setting coding"],
+                  ["screening", "Title/abstract screening of all N2 records, proposed by an LLM assistant: decision I/E, criterion, contribution and setting coding"],
                   ["search_log", "Date, exact query and number of hits per source"],
                   ["selection", "Number of records after each selection step"],
-                  ["fulltext_excl", "Studies excluded at full-text review, with reason"]]
+                  ["fulltext_excl", "Studies excluded at full-text review, with reason"],
+                  ["verif_screening", "Subset of the screening decisions checked by the author (protocol section 4.3)"],
+                  ["verif_extraction", "Key claims and quality scores checked by the author against the PDFs (protocol section 6)"]]
         fods = ('<?xml version="1.0" encoding="UTF-8"?><office:document '
                 'xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" '
                 'xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" '
@@ -136,6 +140,8 @@ def main():
                 + sheet("screening", scr) + sheet("search_log", read("search_log.csv"))
                 + sheet("selection", read("selection_counts.csv"))
                 + sheet("fulltext_excl", read("fulltext_exclusions.csv"))
+                + sheet("verif_screening", read("verification_screening.csv"))
+                + sheet("verif_extraction", read("verification_extraction.csv"))
                 + "</office:spreadsheet></office:body></office:document>")
         (tmp / "extraction.fods").write_text(fods)
         soffice(tmp / "extraction.fods", "xlsx", tmp)
