@@ -84,7 +84,7 @@ The example's criteria show what kind is expected:
 - *Why:* it forces every paper to be read for the same things, so papers can be compared. It is also the single source the **Results** section is built from: every table, count and chart in the report is a group-by or count over its columns. The RQ answers then come from data, not from memory.
 - *Where it goes:* a working file (`extraction.xlsx`/`.csv`). The report shows it condensed as the **table of included studies**, per-RQ tables and charts. The full sheet can go in an appendix or be linked.
 
-**Submission:** both are uploaded in the MS form together with the report PDF (decision 2026-12-13): `slr/protocol.pdf` and `slr/extraction.xlsx` (sheets: extraction, screening, search log). They are also visible through the Methodology and Results sections.
+**Submission:** the MS form accepts only the report PDF, so both are placed in the Overleaf project (2026-12-16): `slr/protocol.pdf` and `slr/extraction.xlsx` (sheets: extraction, screening, search log). They are also visible through the Methodology and Results sections.
 
 ## 3. Expected by the guidelines and examples (not stated in the task)
 
@@ -127,7 +127,7 @@ The SLR reviews **literature, not the app**. The repo shapes it only in these wa
 - [x] ~~Exact date~~: week 12 = next week (D4)
 - [x] ~~Length~~: no target; enough detail per step, about 10–12 pp (D6)
 - [x] ~~arXiv~~: included (D2)
-- [x] ~~Protocol/spreadsheet submitted separately?~~: yes, both are uploaded in the MS form with the report (§2.7)
+- [x] ~~Protocol/spreadsheet submitted separately?~~: no, the MS form accepts one PDF; both are in the Overleaf project (§2.7)
 
 ## 7. Deliverables checklist
 
@@ -138,8 +138,8 @@ The SLR reviews **literature, not the app**. The repo shapes it only in these wa
 - [x] Data-extraction spreadsheet (15 rows) and quality-assessment scores (second LLM pass done; extraction confirmed by the author: `slr/data/verification_*.csv`)
 - [x] Charts/tables of the synthesis
 - [ ] Report PDF in the 5-part structure (section 2.6) with bibliography
-- [ ] Protocol PDF and extraction spreadsheet exported for the form
-- [ ] Uploaded through the form (R6) before the deadline: report PDF, protocol, spreadsheet
+- [ ] Protocol PDF and extraction spreadsheet exported and added to the Overleaf project
+- [ ] Uploaded through the form (R6) before the deadline: report PDF only
 
 ## 8. Fast-track schedule (week 12)
 
