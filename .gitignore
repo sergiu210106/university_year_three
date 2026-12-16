@@ -55,3 +55,7 @@ node_modules/
 
 # --- KBS report 2: downloaded study full texts ---
 kbs/report2/slr/data/fulltext/
+
+# --- Peda: personal data / colleague work, do not publish ---
+peda/material/
+peda/colleague_notes/
